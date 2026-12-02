@@ -5,6 +5,7 @@
 .conceptos li { padding: 1rem 1.1rem; border-radius: .6rem; background: #fff; border: 1px solid #e3e9f3; border-top: 4px solid var(--cobalt); }
 .conceptos li:nth-child(2) { border-top-color: #3366CC; }
 .conceptos li:nth-child(3) { border-top-color: #A80521; }
+.conceptos li:nth-child(4) { border-top-color: #B7791F; }
 .c-ico { font-size: 1.4rem; }
 .conceptos h2 { margin: .35rem 0 .3rem; font-size: 1.05rem; color: var(--cobalt); }
 .conceptos p { margin: 0; font-size: .9rem; line-height: 1.5; color: #4b5563; }
