@@ -89,7 +89,27 @@ export class CmsLocalDataSource extends CmsDataSource {
       .then(() => this.leyesRepositorio())
       .then(() => this.gruposAtractivos())
       .then(() => this.contenidoNuevoNov2026())
+      .then(() => this.canalIntegridad())
       .finally(() => this.guardarLotePorPartes());
+  }
+
+  /**
+   * El enlace del menú «Canal anticorrupción – SICOF» pasa a llamarse
+   * «Canal de Integridad – SICOF» (y su descripción incluye el soborno).
+   * Corre una sola vez, tras las semillas. Equivale a
+   * api/migraciones/066-canal-integridad-sicof.sql.
+   */
+  private canalIntegridad(): void {
+    const clave = this.prefijo + 'canal-integridad';
+    if (this.almacen.getItem(clave) === '1') return;
+    const t = this.ahora();
+    const paginas = this.leer<CmsPagina>('paginas');
+    const pag = paginas.find((p) => p.slug === 'canal-anticorrupcion-sicof');
+    if (pag) {
+      Object.assign(pag, { titulo: 'Canal de Integridad – SICOF', descripcion: 'Subsistema del Riesgo de Corrupción, Opacidad, Fraude y Soborno: cómo reportar una conducta posiblemente irregular.', actualizadoEn: t });
+      this.escribir('paginas', paginas);
+    }
+    this.almacen.setItem(clave, '1');
   }
 
   /**
@@ -1309,7 +1329,7 @@ const ESTRUCTURA_1519: PaginaSemilla[] = [
   { id: 90, menuId: 1, parentId: 74, titulo: "Comité de convivencia laboral", slug: 'comite-de-convivencia-laboral', plantilla: 'documentos', descripcion: "Instancia que promueve un buen ambiente laboral y previene y atiende las situaciones que pueden constituir acoso laboral (Ley 1010 de 2006). Aquí se publican su conformación, comunicados y los documentos de elección de sus integrantes.", orden: 7 },
   { id: 91, menuId: 1, parentId: 74, titulo: "Talento humano", slug: 'talento-humano', plantilla: 'documentos', descripcion: "Manual de funciones, planes, convocatorias, comités, elecciones de representantes, capacitaciones y reglamento interno de trabajo del área de Talento Humano.", orden: 8 },
   { id: 92, menuId: 1, parentId: 74, titulo: "Planes Decreto 612 de 2018", slug: 'planes-decreto-612-de-2018', plantilla: 'documentos', descripcion: "Planes institucionales y estratégicos que la entidad debe publicar según el Decreto 612 de 2018.", orden: 9 },
-  { id: 93, menuId: 1, parentId: 74, titulo: "Canal anticorrupción – SICOF", slug: 'canal-anticorrupcion-sicof', plantilla: 'enlace', urlExterna: '/sicof', descripcion: "Subsistema del Riesgo de Corrupción, Opacidad y Fraude: cómo reportar una conducta posiblemente irregular.", orden: 10 },
+  { id: 93, menuId: 1, parentId: 74, titulo: "Canal de Integridad – SICOF", slug: 'canal-anticorrupcion-sicof', plantilla: 'enlace', urlExterna: '/sicof', descripcion: "Subsistema del Riesgo de Corrupción, Opacidad, Fraude y Soborno: cómo reportar una conducta posiblemente irregular.", orden: 10 },
   { id: 94, menuId: 1, parentId: 74, titulo: "Sistema SARLAFT", slug: 'sistema-sarlaft', plantilla: 'enlace', urlExterna: 'https://esehospitalguaviare.gov.co/sistema-sarlaft/', orden: 11 },
   { id: 110, menuId: 1, parentId: 74, titulo: "Gobierno Digital", slug: 'gobierno-digital', plantilla: 'secciones', icono: 'govco:laptop-code', descripcion: "Proyectos, aplicativos, plataformas y soluciones tecnológicas de la E.S.E. en el marco de Gobierno Digital e innovación tecnológica.", orden: 11 },
   { id: 95, menuId: 1, parentId: 74, titulo: "Acceso ALMERA", slug: 'acceso-almera', plantilla: 'enlace', urlExterna: 'https://sgi.almeraim.com/sgi/index.php?conid=sgiesehospitalguaviare', orden: 12 },

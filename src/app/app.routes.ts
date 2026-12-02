@@ -31,7 +31,7 @@ export const routes: Routes = [
       { path: 'pqrsf', loadComponent: () => import('./pages/pqrsf/pqrsf').then(m => m.PqrsfComponent), data: { breadcrumb: 'PQRSFD' } },
       { path: 'consulta-radicado', data: { breadcrumb: 'Consulta tu radicado' },
         loadComponent: () => import('./pages/consulta-radicado/consulta-radicado').then(m => m.ConsultaRadicado) },
-      { path: 'sicof', data: { breadcrumb: 'Canal anticorrupción – SICOF' },
+      { path: 'sicof', data: { breadcrumb: 'Canal de Integridad – SICOF' },
         loadComponent: () => import('./pages/sicof/sicof').then(m => m.Sicof) },
       { path: 'solicitudes-contractuales', data: { breadcrumb: 'Solicitudes contractuales' },
         loadComponent: () => import('./pages/solicitudes-contractuales/solicitudes-contractuales').then(m => m.SolicitudesContractuales) },
