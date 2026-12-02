@@ -12,7 +12,8 @@ export type Modulo =
   | 'participacion'
   | 'accesibilidad'
   | 'usuarios'
-  | 'configuracion';
+  | 'configuracion'
+  | 'bitacora';
 
 export type Rol = 'admin' | 'editor' | 'pqrsfd' | 'contratacion' | 'historia_clinica' | 'participacion' | 'personalizado';
 
@@ -97,6 +98,11 @@ export const MODULOS: DefinicionModulo[] = [
   {
     clave: 'accesibilidad', nombre: 'Accesibilidad', grupo: 'Sistema', descripcion: 'Opciones de accesibilidad del portal.',
     enlaces: [{ ruta: '/admin/accesibilidad-admin', texto: 'Accesibilidad', icono: '♿' }],
+  },
+  {
+    clave: 'bitacora', nombre: 'Bitácora de cambios', grupo: 'Sistema',
+    descripcion: 'Registro interno del seguimiento de cambios del portal.', soloAdmin: true,
+    enlaces: [{ ruta: '/admin/bitacora', texto: 'Bitácora de cambios', icono: '🗒️' }],
   },
 ];
 

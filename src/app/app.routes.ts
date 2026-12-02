@@ -84,6 +84,7 @@ export const routes: Routes = [
       { path: 'usuarios', loadComponent: () => import('./pages/admin/usuarios/usuarios').then(m => m.Usuarios), canActivate: [moduloGuard], data: { breadcrumb: 'Usuarios y permisos', modulo: 'usuarios' } },
       { path: 'accesibilidad-admin', loadComponent: () => import('./pages/admin/accesibilidad-admin/accesibilidad-admin').then(m => m.AccesibilidadAdmin), canActivate: [moduloGuard], data: { breadcrumb: 'Administrar Accesibilidad', modulo: 'accesibilidad' } },
       { path: 'configuracion', loadComponent: () => import('./pages/admin/configuracion/configuracion').then(m => m.Configuracion), canActivate: [moduloGuard], data: { breadcrumb: 'Configuración', modulo: 'configuracion' } },
+      { path: 'bitacora', loadComponent: () => import('./pages/admin/bitacora-admin/bitacora-admin').then(m => m.BitacoraAdminComponent), canActivate: [moduloGuard], data: { breadcrumb: 'Bitácora de cambios', modulo: 'bitacora' } },
       // Cualquier usuario: sus datos y cambio de contraseña
       { path: 'mi-cuenta', loadComponent: () => import('./pages/admin/configuracion/configuracion').then(m => m.Configuracion), data: { breadcrumb: 'Mi cuenta', soloCuenta: true } },
 

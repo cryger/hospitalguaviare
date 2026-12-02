@@ -1,0 +1,108 @@
+<h2 class="gov-title">Bitácora de cambios</h2>
+<p class="bita-intro">
+  Registro interno del seguimiento de cambios del portal. Este apartado es visible
+  únicamente para el administrador.
+</p>
+
+<div class="admin-actions">
+  <div class="filtros-estado" role="tablist" aria-label="Filtrar por categoría">
+    <button type="button" [class.on]="filtro() === 'todas'" (click)="filtro.set('todas')">
+      Todas ({{ total() }})
+    </button>
+    @for (c of categorias; track c.valor) {
+      <button type="button" [class.on]="filtro() === c.valor" (click)="filtro.set(c.valor)">
+        {{ c.icono }} {{ c.nombre }} ({{ contar(c.valor) }})
+      </button>
+    }
+  </div>
+  <label class="buscar-admin">
+    <span class="visually-hidden">Buscar en la bitácora</span>
+    <input type="search" placeholder="Buscar por título, descripción o fecha…"
+           [value]="busqueda()" (input)="busqueda.set($any($event.target).value)" />
+  </label>
+  <button class="gov-btn-primary" (click)="abrirCrear()">➕ Nueva entrada</button>
+</div>
+
+@if (mensaje()) {
+  <div class="aviso" role="status">
+    {{ mensaje() }}
+    <button type="button" (click)="mensaje.set(null)" aria-label="Cerrar">✕</button>
+  </div>
+}
+
+@if (filtradas().length) {
+  <ol class="bita-timeline">
+    @for (e of filtradas(); track e.id) {
+      <li class="bita-item">
+        <span class="bita-icono" [attr.aria-hidden]="true">{{ cat(e.categoria).icono }}</span>
+        <div class="bita-cuerpo">
+          <div class="bita-cabecera">
+            <span class="bita-fecha">{{ e.fecha | date: 'dd/MM/yyyy' }}</span>
+            <span class="bita-chip" [attr.data-cat]="e.categoria">{{ cat(e.categoria).nombre }}</span>
+          </div>
+          <h3 class="bita-titulo">{{ e.titulo }}</h3>
+          <p class="bita-desc">{{ e.descripcion }}</p>
+          @if (e.autor) { <span class="bita-autor">Registrado por {{ e.autor }}</span> }
+        </div>
+        <div class="bita-acciones">
+          <button class="gov-btn-editar" (click)="editar(e)">Editar</button>
+          <button class="gov-btn-eliminar" (click)="eliminar(e)">Eliminar</button>
+        </div>
+      </li>
+    }
+  </ol>
+} @else {
+  <p class="sin-datos">
+    {{ service.cargando() ? 'Cargando…' : 'No hay entradas en este filtro. Registre el primer cambio con «Nueva entrada».' }}
+  </p>
+}
+
+<!-- MODAL CREAR / EDITAR -->
+@if (modalOpen()) {
+<div class="gov-modal-backdrop">
+  <div class="gov-modal gov-modal-lg" role="dialog" aria-modal="true">
+    <header class="gov-modal-header">
+      <h3>{{ editando() ? 'Editar entrada de la bitácora' : 'Nueva entrada en la bitácora' }}</h3>
+      <button class="gov-modal-close" (click)="modalOpen.set(false)" aria-label="Cerrar">✕</button>
+    </header>
+
+    <section class="gov-modal-body">
+      <form [formGroup]="form" (ngSubmit)="guardar()" class="gov-form">
+        <div class="gov-form-grid">
+          <div class="gov-field">
+            <label for="b-fecha">Fecha del cambio *</label>
+            <input id="b-fecha" type="date" formControlName="fecha">
+          </div>
+          <div class="gov-field">
+            <label for="b-cat">Categoría *</label>
+            <select id="b-cat" formControlName="categoria">
+              @for (c of categorias; track c.valor) {
+                <option [value]="c.valor">{{ c.icono }} {{ c.nombre }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        <div class="gov-field">
+          <label for="b-titulo">Título del cambio *</label>
+          <input id="b-titulo" type="text" formControlName="titulo"
+                 placeholder="Ej.: Migración del Plan Estratégico de Talento Humano V4-2026">
+        </div>
+
+        <div class="gov-field">
+          <label for="b-desc">Descripción *</label>
+          <textarea id="b-desc" rows="4" formControlName="descripcion"
+                    placeholder="Qué se cambió, dónde y por qué."></textarea>
+        </div>
+
+        <footer class="gov-modal-actions">
+          <button type="button" class="gov-btn-secondary" (click)="modalOpen.set(false)">Cancelar</button>
+          <button type="submit" class="gov-btn-primary" [disabled]="guardando()">
+            {{ guardando() ? 'Guardando…' : 'Guardar' }}
+          </button>
+        </footer>
+      </form>
+    </section>
+  </div>
+</div>
+}

@@ -127,6 +127,18 @@ const TABLAS = {
     booleanos: ['nuevaPestana'],
     fechas: ['fechaInicio', 'fechaFin'],
   },
+  bitacora: {
+    tabla: 'cms_bitacora',
+    campos: {
+      fecha: 'fecha',
+      titulo: 'titulo',
+      descripcion: 'descripcion',
+      categoria: 'categoria',
+      autor: 'autor',
+    },
+    booleanos: [],
+    fechas: ['fecha'],
+  },
   multimedia: {
     tabla: 'cms_multimedia',
     campos: {

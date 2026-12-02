@@ -21,7 +21,11 @@ const MODULO_COLECCION = {
   banners: ['slider'],
   vacantes: ['vacantes'],
   cotizaciones: ['cotizaciones'],
+  bitacora: ['bitacora'],
 };
+
+/** Colecciones que NUNCA son públicas: solo quien administra el módulo las lee */
+const COLECCIONES_PRIVADAS = new Set(['bitacora']);
 const modulosDeColeccion = (col) => MODULO_COLECCION[col] || ['__ninguno__'];
 
 /** Exige el módulo que corresponde a :coleccion */
@@ -80,6 +84,7 @@ rutasCms.get('/:coleccion', sesionOpcional, async (req, res, next) => {
     const d = definicion(col);
     // Vista completa (borradores incluidos) solo para quien administra esa colección
     const admin = !!req.usuario && (await tieneModulo(req, ...modulosDeColeccion(col)));
+    if (COLECCIONES_PRIVADAS.has(col) && !admin) throw new ErrorApi(403, 'No autorizado.');
 
     if (col === 'entradas') {
       return res.json(await listarEntradas(admin ? 'SELECT * FROM cms_entradas' : CONSULTAS_PUBLICAS.entradas));
@@ -104,6 +109,7 @@ rutasCms.get('/:coleccion', sesionOpcional, async (req, res, next) => {
       : ['vacantes', 'cotizaciones'].includes(col) ? 'fecha_publicacion DESC, id DESC'
       : col === 'eventos' ? 'fecha_inicio, id'
       : col === 'banners' ? 'orden, id'
+      : col === 'bitacora' ? 'fecha DESC, id DESC'
       : 'id';
     const [filas] = await pool.query(`${sql} ORDER BY ${orden}`);
     res.json(filas.map((f) => aJson(col, f)));

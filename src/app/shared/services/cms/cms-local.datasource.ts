@@ -92,6 +92,7 @@ export class CmsLocalDataSource extends CmsDataSource {
       .then(() => this.canalIntegridad())
       .then(() => this.contenidoNuevoDic2026())
       .then(() => this.planTalentoHumanoV4())
+      .then(() => this.semillaBitacora())
       .finally(() => this.guardarLotePorPartes());
   }
 
@@ -136,6 +137,31 @@ export class CmsLocalDataSource extends CmsDataSource {
       let m = media.find((x) => x.url === url);
       if (!m) { m = { id: this.nuevoId(media), nombre: 'PLAN ESTRATEGICO DE TALENTO HUMANO V4 -2026.pdf', url, tipo: 'documento', mime: 'application/pdf', titulo: 'Plan Estratégico de Talento Humano V4-2026', migradoDe: 'esehospitalguaviare.gov.co/planes-decreto-612 (Decreto 612 de 2018)', creadoEn: t } as CmsMultimedia; media.push(m); this.escribir('multimedia', media); }
       if (!ent.multimediaIds.includes(m.id)) { ent.multimediaIds.unshift(m.id); ent.actualizadoEn = t; this.escribir('entradas', entradas); }
+    }
+    this.almacen.setItem(clave, '1');
+  }
+
+  /**
+   * Siembra inicial de la bitácora de cambios (apartado solo del administrador).
+   * Solo escribe si la colección está vacía, para no pisar lo que registre el
+   * administrador. Corre una sola vez. Equivale a
+   * api/migraciones/069-bitacora-cambios.sql.
+   */
+  private semillaBitacora(): void {
+    const clave = this.prefijo + 'bitacora-inicial';
+    if (this.almacen.getItem(clave) === '1') return;
+    const existentes = this.leer<{ id: number }>('bitacora');
+    if (!existentes.length) {
+      const t = this.ahora();
+      const SEED = [
+        { fecha: '2026-12-02T12:00:00.000Z', titulo: 'Integración de la bitácora de cambios', categoria: 'funcionalidad', descripcion: 'Se agregó este apartado en el dashboard, visible únicamente para el administrador, para registrar el seguimiento de cambios del portal.', autor: 'Administrador' },
+        { fecha: '2026-12-02T12:00:00.000Z', titulo: 'Migración del Plan Estratégico de Talento Humano V4-2026', categoria: 'migracion', descripcion: 'Se migró del portal anterior la nueva versión del Plan Estratégico de Talento Humano (Decreto 612 de 2018) y se ubicó de primera en la entrada correspondiente.', autor: 'Administrador' },
+        { fecha: '2026-11-20T12:00:00.000Z', titulo: 'Invitaciones a cotizar de noviembre 2026', categoria: 'migracion', descripcion: 'Se agregaron las invitaciones a cotizar vigentes del portal anterior: manillas de identificación de pacientes, menaje y elementos de cocina, y validación y calibración de equipos biomédicos.', autor: 'Administrador' },
+        { fecha: '2026-11-18T12:00:00.000Z', titulo: 'Canal de Integridad – SICOF', categoria: 'contenido', descripcion: 'Se renombró la sección «Canal anticorrupción – SICOF» a «Canal de Integridad – SICOF» y se agregó la tarjeta del concepto «Soborno» junto a corrupción, opacidad y fraude.', autor: 'Administrador' },
+        { fecha: '2026-11-18T12:00:00.000Z', titulo: 'Enlace del menú: Canal de Integridad – SICOF', categoria: 'contenido', descripcion: 'Se actualizó el enlace del menú principal para reflejar el nuevo nombre de la sección.', autor: 'Administrador' },
+      ];
+      const lista = SEED.map((e, i) => ({ ...e, id: i + 1, creadoEn: t, actualizadoEn: t }));
+      this.escribir('bitacora', lista);
     }
     this.almacen.setItem(clave, '1');
   }

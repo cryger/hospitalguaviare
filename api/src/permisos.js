@@ -21,9 +21,10 @@ const MODULOS = [
   'accesibilidad',
   'usuarios',
   'configuracion',
+  'bitacora',    // Bitácora de cambios (solo administrador)
 ];
 
-const SOLO_ADMIN = ['usuarios', 'configuracion'];
+const SOLO_ADMIN = ['usuarios', 'configuracion', 'bitacora'];
 
 const ROLES = {
   admin: MODULOS,
