@@ -91,6 +91,7 @@ export class CmsLocalDataSource extends CmsDataSource {
       .then(() => this.contenidoNuevoNov2026())
       .then(() => this.canalIntegridad())
       .then(() => this.contenidoNuevoDic2026())
+      .then(() => this.planTalentoHumanoV4())
       .finally(() => this.guardarLotePorPartes());
   }
 
@@ -114,6 +115,28 @@ export class CmsLocalDataSource extends CmsDataSource {
       if (!cots.some((x) => x.documentoUrl === c.documentoUrl)) { cots.push({ ...c, id: this.nuevoId(cots), creadoEn: t, actualizadoEn: t } as Cotizacion); cambio = true; }
     }
     if (cambio) this.escribir('cotizaciones', cots);
+    this.almacen.setItem(clave, '1');
+  }
+
+  /**
+   * Nueva versión del Plan Estratégico de Talento Humano (V4-2026) publicada
+   * en «Planes Decreto 612 de 2018». Se agrega a la entrada y se coloca de
+   * primero. Corre una sola vez, tras las semillas. Equivale a
+   * api/migraciones/068-plan-talento-humano-v4-2026.sql.
+   */
+  private planTalentoHumanoV4(): void {
+    const clave = this.prefijo + 'plan-talento-humano-v4-2026';
+    if (this.almacen.getItem(clave) === '1') return;
+    const t = this.ahora();
+    const url = 'https://esehospitalguaviare.gov.co/resourses/archivos/pdf/PLAN%20ESTRATEGICO%20DE%20TALENTO%20HUMANO%20V4%20-2026.pdf';
+    const entradas = this.leer<CmsEntrada>('entradas');
+    const ent = entradas.find((e) => e.slug === 'plan-estrategico-de-talento-humano');
+    if (ent) {
+      const media = this.leer<CmsMultimedia>('multimedia');
+      let m = media.find((x) => x.url === url);
+      if (!m) { m = { id: this.nuevoId(media), nombre: 'PLAN ESTRATEGICO DE TALENTO HUMANO V4 -2026.pdf', url, tipo: 'documento', mime: 'application/pdf', titulo: 'Plan Estratégico de Talento Humano V4-2026', migradoDe: 'esehospitalguaviare.gov.co/planes-decreto-612 (Decreto 612 de 2018)', creadoEn: t } as CmsMultimedia; media.push(m); this.escribir('multimedia', media); }
+      if (!ent.multimediaIds.includes(m.id)) { ent.multimediaIds.unshift(m.id); ent.actualizadoEn = t; this.escribir('entradas', entradas); }
+    }
     this.almacen.setItem(clave, '1');
   }
 
