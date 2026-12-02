@@ -90,7 +90,31 @@ export class CmsLocalDataSource extends CmsDataSource {
       .then(() => this.gruposAtractivos())
       .then(() => this.contenidoNuevoNov2026())
       .then(() => this.canalIntegridad())
+      .then(() => this.contenidoNuevoDic2026())
       .finally(() => this.guardarLotePorPartes());
+  }
+
+  /**
+   * Cotizaciones vigentes agregadas al portal anterior en noviembre 2026
+   * (manillas de identificación de pacientes y menaje/elementos de cocina).
+   * Corre una sola vez, tras las semillas. Equivale a
+   * api/migraciones/067-cotizaciones-nov-2026-v2.sql.
+   */
+  private contenidoNuevoDic2026(): void {
+    const clave = this.prefijo + 'contenido-dic-2026';
+    if (this.almacen.getItem(clave) === '1') return;
+    const t = this.ahora();
+    const COTS: Omit<Cotizacion, 'id'>[] = [
+      { titulo: 'Compraventa de manillas para la identificación de pacientes', descripcion: 'La E.S.E. Hospital San José del Guaviare requiere contratar la compraventa de manillas para la identificación de pacientes. Consulte en el documento las especificaciones técnicas, los requisitos habilitantes y las condiciones para presentar su cotización.', dependencia: 'Subgerencia Administrativa y Financiera', documentoUrl: 'https://esehospitalguaviare.gov.co/resourses/archivos/pdf/2.%20INVITACION%20A%20COTIZAR%20DE%20MANILLAS.pdf', documentoNombre: 'Invitación a presentar cotización - Manillas para identificación de pacientes.pdf', fechaPublicacion: '2026-11-20T12:00:00.000Z', estado: 'publicada', migradoDe: 'esehospitalguaviare.gov.co/invitaciones-a-presentar-propuestas-cotizacion' },
+      { titulo: 'Compraventa y adquisición de menaje y elementos de cocina para el servicio de alimentación', descripcion: 'La E.S.E. Hospital San José del Guaviare requiere contratar la compraventa y adquisición de menaje y elementos de cocina para el servicio de alimentación. Consulte en el documento las especificaciones técnicas, los requisitos habilitantes y las condiciones para presentar su cotización.', dependencia: 'Subgerencia Administrativa y Financiera', documentoUrl: 'https://esehospitalguaviare.gov.co/resourses/archivos/pdf/3.%20INVITACION%20A%20COTIZAER%20-%20MENAJE.pdf', documentoNombre: 'Invitación a presentar cotización - Menaje y elementos de cocina.pdf', fechaPublicacion: '2026-11-12T12:00:00.000Z', estado: 'publicada', migradoDe: 'esehospitalguaviare.gov.co/invitaciones-a-presentar-propuestas-cotizacion' },
+    ];
+    const cots = this.leer<Cotizacion>('cotizaciones');
+    let cambio = false;
+    for (const c of COTS) {
+      if (!cots.some((x) => x.documentoUrl === c.documentoUrl)) { cots.push({ ...c, id: this.nuevoId(cots), creadoEn: t, actualizadoEn: t } as Cotizacion); cambio = true; }
+    }
+    if (cambio) this.escribir('cotizaciones', cots);
+    this.almacen.setItem(clave, '1');
   }
 
   /**
