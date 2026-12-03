@@ -28,31 +28,30 @@
 
 .aviso { margin:.75rem 0; padding:.6rem 1rem; border-radius:8px; background:#e8f0fb; color:#004884; display:flex; justify-content:space-between; }
 .aviso button { background:none; border:none; cursor:pointer; color:inherit; }
-.sin-datos { text-align:center; padding:2rem 1rem; color:#6b7280; font-style:italic; background:#fff; border-radius:8px; box-shadow:0 4px 10px rgba(0,0,0,.06); }
 
 /* =========================================================
-   LÍNEA DE TIEMPO
+   TABLA
 ========================================================= */
-.bita-timeline { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.85rem; }
-.bita-item {
-  display:grid; grid-template-columns:auto 1fr auto; gap:1rem; align-items:start;
-  background:#fff; border-radius:10px; padding:1rem 1.15rem;
-  box-shadow:0 3px 10px rgba(0,0,0,.07); border-left:4px solid #004884;
-}
-.bita-icono {
-  display:grid; place-items:center; width:2.4rem; height:2.4rem; border-radius:50%;
-  background:#eef4fb; font-size:1.2rem; flex:none;
-}
-.bita-cuerpo { min-width:0; }
-.bita-cabecera { display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; margin-bottom:.2rem; }
-.bita-fecha { font-size:.8rem; font-weight:700; color:#64748b; }
-.bita-chip { font-size:.72rem; font-weight:700; padding:.12rem .55rem; border-radius:999px; background:#f1f5f9; color:#475569; text-transform:uppercase; letter-spacing:.02em; }
-.bita-titulo { margin:.1rem 0 .3rem; font-size:1.02rem; color:#0f2a43; }
-.bita-desc { margin:0; color:#374151; font-size:.92rem; line-height:1.45; white-space:pre-line; }
-.bita-autor { display:inline-block; margin-top:.5rem; font-size:.76rem; color:#94a3b8; font-style:italic; }
-.bita-acciones { display:flex; flex-direction:column; gap:.4rem; align-items:flex-end; }
+.gov-table-wrapper { background:#fff; border-radius:8px; padding:1rem; box-shadow:0 4px 10px rgba(0,0,0,.08); overflow-x:auto; }
+.gov-table { width:100%; border-collapse:collapse; }
+.gov-table thead { background:#f3f4f6; }
+.gov-table th, .gov-table td { padding:.7rem; font-size:.92rem; text-align:left; vertical-align:top; }
+.gov-table th { font-weight:600; color:#374151; white-space:nowrap; }
+.gov-table tbody tr { border-bottom:1px solid #e5e7eb; }
+.gov-table tbody tr:hover { background:#f9fafb; }
 
-/* Colores por categoría (chip + borde) */
+.bita-tabla .col-fecha { white-space:nowrap; width:7rem; color:#64748b; font-weight:600; font-size:.85rem; }
+.bita-tabla .col-cat { width:9.5rem; }
+.bita-tabla .col-autor { width:9rem; color:#64748b; font-size:.85rem; }
+.acciones { text-align:right; white-space:nowrap; width:1%; }
+
+.bita-titulo { display:block; color:#0f2a43; font-size:.95rem; margin-bottom:.15rem; }
+.bita-desc { margin:0; color:#4b5563; font-size:.85rem; line-height:1.4; white-space:pre-line; }
+
+.sin-datos { text-align:center; padding:1.5rem 1rem; color:#6b7280; font-style:italic; }
+
+/* Etiqueta de categoría (chip) con color */
+.bita-chip { display:inline-block; font-size:.72rem; font-weight:700; padding:.15rem .55rem; border-radius:999px; background:#f1f5f9; color:#475569; white-space:nowrap; }
 .bita-chip[data-cat="contenido"]     { background:#e6f0fb; color:#1d4ed8; }
 .bita-chip[data-cat="migracion"]     { background:#eafaf1; color:#059669; }
 .bita-chip[data-cat="correccion"]    { background:#fdecec; color:#c0392b; }
@@ -81,6 +80,5 @@
 
 @media (max-width: 768px) {
   .admin-actions { justify-content:center; }
-  .bita-item { grid-template-columns:auto 1fr; }
-  .bita-acciones { grid-column:1 / -1; flex-direction:row; justify-content:flex-end; }
+  .bita-tabla .col-autor { display:none; }
 }

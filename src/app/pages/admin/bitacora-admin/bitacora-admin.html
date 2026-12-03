@@ -30,32 +30,44 @@
   </div>
 }
 
-@if (filtradas().length) {
-  <ol class="bita-timeline">
-    @for (e of filtradas(); track e.id) {
-      <li class="bita-item">
-        <span class="bita-icono" [attr.aria-hidden]="true">{{ cat(e.categoria).icono }}</span>
-        <div class="bita-cuerpo">
-          <div class="bita-cabecera">
-            <span class="bita-fecha">{{ e.fecha | date: 'dd/MM/yyyy' }}</span>
-            <span class="bita-chip" [attr.data-cat]="e.categoria">{{ cat(e.categoria).nombre }}</span>
-          </div>
-          <h3 class="bita-titulo">{{ e.titulo }}</h3>
-          <p class="bita-desc">{{ e.descripcion }}</p>
-          @if (e.autor) { <span class="bita-autor">Registrado por {{ e.autor }}</span> }
-        </div>
-        <div class="bita-acciones">
-          <button class="gov-btn-editar" (click)="editar(e)">Editar</button>
-          <button class="gov-btn-eliminar" (click)="eliminar(e)">Eliminar</button>
-        </div>
-      </li>
-    }
-  </ol>
-} @else {
-  <p class="sin-datos">
-    {{ service.cargando() ? 'Cargando…' : 'No hay entradas en este filtro. Registre el primer cambio con «Nueva entrada».' }}
-  </p>
-}
+<div class="gov-table-wrapper">
+  <table class="gov-table bita-tabla">
+    <thead>
+      <tr>
+        <th class="col-fecha">Fecha</th>
+        <th class="col-cat">Categoría</th>
+        <th>Cambio</th>
+        <th class="col-autor">Autor</th>
+        <th class="acciones">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (e of filtradas(); track e.id) {
+        <tr>
+          <td class="col-fecha">{{ e.fecha | date: 'dd/MM/yyyy' }}</td>
+          <td class="col-cat">
+            <span class="bita-chip" [attr.data-cat]="e.categoria">{{ cat(e.categoria).icono }} {{ cat(e.categoria).nombre }}</span>
+          </td>
+          <td>
+            <strong class="bita-titulo">{{ e.titulo }}</strong>
+            <p class="bita-desc">{{ e.descripcion }}</p>
+          </td>
+          <td class="col-autor">{{ e.autor || '—' }}</td>
+          <td class="acciones">
+            <button class="gov-btn-editar" (click)="editar(e)">Editar</button>
+            <button class="gov-btn-eliminar" (click)="eliminar(e)">Eliminar</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="5" class="sin-datos">
+            {{ service.cargando() ? 'Cargando…' : 'No hay entradas en este filtro. Registre el primer cambio con «Nueva entrada».' }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
 
 <!-- MODAL CREAR / EDITAR -->
 @if (modalOpen()) {
