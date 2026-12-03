@@ -93,6 +93,7 @@ export class CmsLocalDataSource extends CmsDataSource {
       .then(() => this.contenidoNuevoDic2026())
       .then(() => this.planTalentoHumanoV4())
       .then(() => this.semillaBitacora())
+      .then(() => this.cotizacionesDic2026())
       .finally(() => this.guardarLotePorPartes());
   }
 
@@ -163,6 +164,29 @@ export class CmsLocalDataSource extends CmsDataSource {
       const lista = SEED.map((e, i) => ({ ...e, id: i + 1, creadoEn: t, actualizadoEn: t }));
       this.escribir('bitacora', lista);
     }
+    this.almacen.setItem(clave, '1');
+  }
+
+  /**
+   * Nuevas invitaciones a cotizar del portal anterior (diciembre 2026):
+   * software institucional (SAM) y adquisición de equipos biomédicos. Corre
+   * una sola vez, tras las semillas. Equivale a
+   * api/migraciones/070-cotizaciones-dic-2026.sql.
+   */
+  private cotizacionesDic2026(): void {
+    const clave = this.prefijo + 'cotizaciones-dic-2026';
+    if (this.almacen.getItem(clave) === '1') return;
+    const t = this.ahora();
+    const COTS: Omit<Cotizacion, 'id'>[] = [
+      { titulo: 'Servicio de renovación, soporte, actualización y mantenimiento (SAM) de la herramienta informática del sistema integrado de gestión', descripcion: 'La E.S.E. Hospital San José del Guaviare requiere contratar el servicio de renovación, soporte, actualización y mantenimiento (SAM) de la herramienta informática para la administración del sistema integrado de gestión de la entidad. Consulte en el documento las especificaciones técnicas, los requisitos habilitantes y las condiciones para presentar su cotización.', dependencia: 'Oficina de Calidad', documentoUrl: 'https://esehospitalguaviare.gov.co/resourses/archivos/pdf/INVITACION%20A%20COTIZAR%20SOFTWARE%20INSTITUCIONAL.pdf', documentoNombre: 'Invitación a presentar cotización - Software institucional (SAM).pdf', fechaPublicacion: '2026-12-03T12:00:00.000Z', estado: 'publicada', migradoDe: 'esehospitalguaviare.gov.co/invitaciones-a-presentar-propuestas-cotizacion' },
+      { titulo: 'Adquisición de equipos biomédicos, mobiliario hospitalario y elementos de rehabilitación', descripcion: 'La E.S.E. Hospital San José del Guaviare requiere contratar la adquisición de equipos biomédicos, mobiliario hospitalario y elementos de rehabilitación para la dotación de los servicios asistenciales y de apoyo de la institución. Consulte en el documento las especificaciones técnicas, los requisitos habilitantes y las condiciones para presentar su cotización.', dependencia: 'Subgerencia Administrativa y Financiera', documentoUrl: 'https://esehospitalguaviare.gov.co/resourses/archivos/pdf/INV%20ADQUISICION%20DE%20EQUIPOS%20BIOMEDICOS.pdf', documentoNombre: 'Invitación a presentar cotización - Adquisición de equipos biomédicos.pdf', fechaPublicacion: '2026-12-03T12:00:00.000Z', estado: 'publicada', migradoDe: 'esehospitalguaviare.gov.co/invitaciones-a-presentar-propuestas-cotizacion' },
+    ];
+    const cots = this.leer<Cotizacion>('cotizaciones');
+    let cambio = false;
+    for (const c of COTS) {
+      if (!cots.some((x) => x.documentoUrl === c.documentoUrl)) { cots.push({ ...c, id: this.nuevoId(cots), creadoEn: t, actualizadoEn: t } as Cotizacion); cambio = true; }
+    }
+    if (cambio) this.escribir('cotizaciones', cots);
     this.almacen.setItem(clave, '1');
   }
 
