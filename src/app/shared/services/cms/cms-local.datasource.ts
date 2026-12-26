@@ -854,7 +854,7 @@ export class CmsLocalDataSource extends CmsDataSource {
     ];
     for (const [vieja, nueva, nombre, alt] of reemplazos) {
       const m = media.find((x) => x.url === vieja);
-      if (m) { m.url = nueva; m.nombre = nombre; m.alt = alt; m.actualizadoEn = t; cambioM = true; }
+      if (m) { m.url = nueva; m.nombre = nombre; m.alt = alt; cambioM = true; }
     }
 
     // Servicios que no tenían imagen: crear la multimedia local y asignarla a la entrada
