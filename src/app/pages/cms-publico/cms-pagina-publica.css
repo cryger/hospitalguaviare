@@ -465,3 +465,19 @@ h1, h2, h3, .srv-titulo, .tarjeta-cuerpo h2, .tarjeta-cuerpo h3, .subpagina stro
 .descargar-portafolio:focus-visible{outline:3px solid #ffd200;outline-offset:2px}
 .descargar-portafolio small{font-weight:600;opacity:.9}
 .descargar-portafolio .dp-icono{font-size:1.15em;line-height:1}
+
+
+/* Vista previa del Portafolio de servicios */
+.portafolio-preview{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;margin:0 0 1.75rem;padding:1.25rem;border:1px solid #e3e8f2;border-radius:.9rem;background:#f7f9fd}
+.portafolio-preview .pp-portada{position:relative;flex:0 0 auto;width:180px;max-width:40vw;padding:0;border:0;border-radius:.5rem;overflow:hidden;cursor:pointer;background:none;box-shadow:0 4px 14px rgba(0,0,0,.18);transition:transform .2s,box-shadow .2s}
+.portafolio-preview .pp-portada img{display:block;width:100%;height:auto}
+.portafolio-preview .pp-portada:hover,.portafolio-preview .pp-portada:focus-visible{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.26);outline:none}
+.portafolio-preview .pp-lupa{position:absolute;inset:0;display:grid;place-items:center;font-size:2rem;color:#fff;background:rgba(27,54,122,.0);opacity:0;transition:.2s}
+.portafolio-preview .pp-portada:hover .pp-lupa,.portafolio-preview .pp-portada:focus-visible .pp-lupa{opacity:1;background:rgba(27,54,122,.35)}
+.portafolio-preview .pp-info{flex:1 1 260px;min-width:240px}
+.portafolio-preview .pp-info h2{margin:.1rem 0 .4rem}
+.portafolio-preview .pp-info p{margin:0 0 1rem;color:#48526b}
+.portafolio-preview .pp-acciones{display:flex;gap:.7rem;flex-wrap:wrap}
+.descargar-portafolio.secundario{background:#fff;color:#27509e;border:2px solid #27509e;box-shadow:none}
+.descargar-portafolio.secundario:hover{background:#eef3fc;transform:translateY(-1px)}
+@media (max-width:560px){.portafolio-preview{justify-content:center;text-align:center}.portafolio-preview .pp-acciones{justify-content:center}}
