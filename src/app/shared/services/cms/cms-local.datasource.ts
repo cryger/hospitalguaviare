@@ -96,6 +96,7 @@ export class CmsLocalDataSource extends CmsDataSource {
       .then(() => this.planTalentoHumanoV4())
       .then(() => this.semillaBitacora())
       .then(() => this.cotizacionesDic2026())
+      .then(() => this.imagenesServiciosDic2026())
       .finally(() => this.guardarLotePorPartes());
   }
 
@@ -831,6 +832,51 @@ export class CmsLocalDataSource extends CmsDataSource {
       else banners.push({ ...n, id: this.nuevoId(banners), creadoEn: t, actualizadoEn: t });
     }
     this.escribir('banners', banners);
+    this.almacen.setItem(clave, '1');
+  }
+
+  /** Actualiza las fotos del Portafolio de servicios a las nuevas, locales (una vez por navegador). */
+  private imagenesServiciosDic2026(): void {
+    const clave = this.prefijo + 'imagenes-servicios-dic-2026';
+    if (this.almacen.getItem(clave) === '1') return;
+    const t = this.ahora();
+    const media = this.leer<CmsMultimedia>('multimedia');
+    const entradas = this.leer<CmsEntrada>('entradas');
+    let cambioM = false;
+    let cambioE = false;
+
+    // Servicios que ya tenían imagen: reemplazar la URL (del servidor viejo) por la local nueva
+    const reemplazos: [string, string, string, string][] = [
+      ['https://esehospitalguaviare.gov.co/resourses/imgServicios/consulta.jpeg', '/assets/img/servicios/servicio-consulta-externa.jpg', 'servicio-consulta-externa.jpg', 'Médica auscultando a un bebé en el consultorio de consulta externa.'],
+      ['https://esehospitalguaviare.gov.co/resourses/imgServicios/urgencias.jpg', '/assets/img/servicios/servicio-urgencias.jpg', 'servicio-urgencias.jpg', 'Equipo asistencial y conductores junto a la ambulancia del servicio de urgencias.'],
+      ['https://esehospitalguaviare.gov.co/resourses/imgServicios/hospitalizados.jpeg', '/assets/img/servicios/servicio-hospitalizacion.jpg', 'servicio-hospitalizacion.jpg', 'Personal de enfermería en el área de hospitalización con una camilla.'],
+      ['https://esehospitalguaviare.gov.co/resourses/imgServicios/cirugia.jpeg', '/assets/img/servicios/servicio-cirugia.jpg', 'servicio-cirugia.jpg', 'Equipo quirúrgico realizando una cirugía laparoscópica en sala de cirugía.'],
+    ];
+    for (const [vieja, nueva, nombre, alt] of reemplazos) {
+      const m = media.find((x) => x.url === vieja);
+      if (m) { m.url = nueva; m.nombre = nombre; m.alt = alt; m.actualizadoEn = t; cambioM = true; }
+    }
+
+    // Servicios que no tenían imagen: crear la multimedia local y asignarla a la entrada
+    const nuevos: [string, string, string, string][] = [
+      ['atencion-del-parto', '/assets/img/servicios/servicio-atencion-del-parto.jpg', 'Atención del parto', 'Personal de enfermería del área materno infantil sosteniendo a dos recién nacidos.'],
+      ['unidad-de-cuidados-intermedios', '/assets/img/servicios/servicio-unidad-cuidados-intermedios.jpg', 'Unidad de Cuidados Intermedios (UCIM)', 'Médico revisando una ecografía en la Unidad de Cuidados Intermedios.'],
+      ['trabajo-social', '/assets/img/servicios/servicio-trabajo-social.jpg', 'Trabajo social', 'Equipo de trabajo social acompañando a una paciente hospitalizada.'],
+      ['terapia-fisica-y-respiratoria', '/assets/img/servicios/servicio-terapia-fisica-respiratoria.jpg', 'Terapia física y respiratoria', 'Profesional aplicando terapia respiratoria a un paciente pediátrico.'],
+    ];
+    for (const [slug, url, titulo, alt] of nuevos) {
+      let m = media.find((x) => x.url === url);
+      if (!m) {
+        m = { id: this.nuevoId(media), nombre: url.split('/').pop() as string, url, tipo: 'imagen', mime: 'image/jpeg', titulo, alt, migradoDe: 'actualización imágenes de servicios (dic 2026)', creadoEn: t } as CmsMultimedia;
+        media.push(m);
+        cambioM = true;
+      }
+      const e = entradas.find((x) => x.slug === slug);
+      if (e && e.imagenDestacadaId !== m.id) { e.imagenDestacadaId = m.id; e.actualizadoEn = t; cambioE = true; }
+    }
+
+    if (cambioM) this.escribir('multimedia', media);
+    if (cambioE) this.escribir('entradas', entradas);
     this.almacen.setItem(clave, '1');
   }
 
