@@ -99,6 +99,7 @@ export class CmsLocalDataSource extends CmsDataSource {
       .then(() => this.cotizacionesDic2026())
       .then(() => this.imagenesServiciosDic2026())
       .then(() => this.imagenesServiciosV2Dic2026())
+      .then(() => this.imagenesServiciosV3Dic2026())
       .finally(() => this.guardarLotePorPartes());
   }
 
@@ -933,6 +934,28 @@ export class CmsLocalDataSource extends CmsDataSource {
       if (slugs.includes(p.slug) && p.visibleEnMenu !== false) { p.visibleEnMenu = false; cambio = true; }
     }
     if (cambio) this.escribir('paginas', paginas);
+    this.almacen.setItem(clave, '1');
+  }
+
+  /** Asigna la foto del servicio de Laboratorio clínico (una vez por navegador). */
+  private imagenesServiciosV3Dic2026(): void {
+    const clave = this.prefijo + 'imagenes-servicios-v3-dic-2026';
+    if (this.almacen.getItem(clave) === '1') return;
+    const t = this.ahora();
+    const media = this.leer<CmsMultimedia>('multimedia');
+    const entradas = this.leer<CmsEntrada>('entradas');
+    let cambioM = false;
+    let cambioE = false;
+    const url = '/assets/img/servicios/servicio-laboratorio-clinico.jpg';
+    let m = media.find((x) => x.url === url);
+    if (!m) {
+      m = { id: this.nuevoId(media), nombre: 'servicio-laboratorio-clinico.jpg', url, tipo: 'imagen', mime: 'image/jpeg', titulo: 'Laboratorio clínico', alt: 'Profesional de laboratorio tomando una muestra de sangre a un paciente.', migradoDe: 'actualización imágenes de servicios (dic 2026)', creadoEn: t } as CmsMultimedia;
+      media.push(m); cambioM = true;
+    }
+    const e = entradas.find((x) => x.slug === 'laboratorio-clinico');
+    if (e && e.imagenDestacadaId !== m.id) { e.imagenDestacadaId = m.id; e.actualizadoEn = t; cambioE = true; }
+    if (cambioM) this.escribir('multimedia', media);
+    if (cambioE) this.escribir('entradas', entradas);
     this.almacen.setItem(clave, '1');
   }
 

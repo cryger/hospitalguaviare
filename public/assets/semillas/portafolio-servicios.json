@@ -72,6 +72,14 @@
    "mime": "image/jpeg",
    "titulo": "Servicio de Información y Atención al Usuario (SIAU)",
    "alt": "Funcionaria del SIAU orientando a una usuaria en el punto de atención al ciudadano."
+  },
+  {
+   "nombre": "servicio-laboratorio-clinico.jpg",
+   "url": "/assets/img/servicios/servicio-laboratorio-clinico.jpg",
+   "tipo": "imagen",
+   "mime": "image/jpeg",
+   "titulo": "Laboratorio clínico",
+   "alt": "Profesional de laboratorio tomando una muestra de sangre a un paciente."
   }
  ],
  "entradas": [
@@ -191,7 +199,7 @@
    "soloSiVacia": false,
    "fecha": null,
    "adjuntos": [],
-   "destacada": null,
+   "destacada": "/assets/img/servicios/servicio-laboratorio-clinico.jpg",
    "categoria": "Apoyo diagnóstico y terapéutico",
    "portada": true
   },
