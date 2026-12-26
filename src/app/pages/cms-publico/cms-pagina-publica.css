@@ -457,3 +457,11 @@ h1, h2, h3, .srv-titulo, .tarjeta-cuerpo h2, .tarjeta-cuerpo h3, .subpagina stro
 /* Ícono de la página junto al título (fuente GOV.CO o emoji) */
 .h1-icono { margin-right: .45rem; vertical-align: -.08em; color: #3366CC; font-size: .9em; }
 
+
+
+/* Botón de descarga del Portafolio de servicios (PDF) */
+.descargar-portafolio{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.5rem;padding:.75rem 1.25rem;border-radius:.6rem;background:#3366cc;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 2px 8px rgba(51,102,204,.3);transition:background .2s,transform .2s}
+.descargar-portafolio:hover{background:#27509e;transform:translateY(-1px)}
+.descargar-portafolio:focus-visible{outline:3px solid #ffd200;outline-offset:2px}
+.descargar-portafolio small{font-weight:600;opacity:.9}
+.descargar-portafolio .dp-icono{font-size:1.15em;line-height:1}

@@ -300,6 +300,13 @@
 
     @case ('servicios') {
       <!-- Portafolio de servicios: tarjetas filtrables por grupo (Entradas › Grupo del servicio) -->
+      @if (p.slug === 'portafolio-de-servicios') {
+        <a class="descargar-portafolio" href="/assets/docs/portafolio-de-servicios.pdf"
+           download="Portafolio de servicios - E.S.E. Hospital San José del Guaviare.pdf" target="_blank" rel="noopener">
+          <span class="dp-icono" aria-hidden="true">⬇</span>
+          <span>Descargar portafolio de servicios <small>(PDF)</small></span>
+        </a>
+      }
       @if (gruposServicios().length > 1) {
         <nav class="filtro-grupos" aria-label="Filtrar servicios por grupo">
           <button type="button" [class.activa]="!grupoServicio()" [attr.aria-pressed]="!grupoServicio()" (click)="grupoServicio.set('')">
