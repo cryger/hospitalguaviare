@@ -291,7 +291,7 @@ export class CmsPaginaPublica {
 
   readonly subpaginas = computed(() => {
     const p = this.pagina();
-    return p ? this.cms.hijasPublicas(p.id) : [];
+    return p ? this.cms.hijasPublicas(p.id).filter((s) => s.visibleEnMenu !== false) : [];
   });
 
   /** Todas las imágenes y videos de la página (plantilla galería) */

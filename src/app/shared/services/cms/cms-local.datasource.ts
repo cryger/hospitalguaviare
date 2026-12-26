@@ -74,6 +74,7 @@ export class CmsLocalDataSource extends CmsDataSource {
     this.sembrarColeccion('banners', 'slider-semilla', BANNERS_SEMILLA);
     this.sliderEquipoDic2026();
     this.actualizarSemilla();
+    this.ocultarMisionOrganigramaDic2026();
     this.sembrarEntradasFijas('pie-semilla', ENTRADAS_PIE);
     this.sembrarEntradasFijas('entidad-semilla', ENTRADAS_ENTIDAD);
     this.organizarPlataformaEstrategica();
@@ -917,6 +918,21 @@ export class CmsLocalDataSource extends CmsDataSource {
 
     if (cambioM) this.escribir('multimedia', media);
     if (cambioE) this.escribir('entradas', entradas);
+    this.almacen.setItem(clave, '1');
+  }
+
+  /** Oculta las tarjetas 1.1 (Misión/visión) y 1.2 (Organigrama) de "Información de la entidad".
+   *  No las despublica: siguen accesibles por enlace directo desde "Nuestro hospital". Una vez por navegador. */
+  private ocultarMisionOrganigramaDic2026(): void {
+    const clave = this.prefijo + 'ocultar-mision-organigrama-dic-2026';
+    if (this.almacen.getItem(clave) === '1') return;
+    const slugs = ['mision-vision-funciones-y-deberes', 'estructura-organica-organigrama'];
+    const paginas = this.leer<CmsPagina>('paginas');
+    let cambio = false;
+    for (const p of paginas) {
+      if (slugs.includes(p.slug) && p.visibleEnMenu !== false) { p.visibleEnMenu = false; cambio = true; }
+    }
+    if (cambio) this.escribir('paginas', paginas);
     this.almacen.setItem(clave, '1');
   }
 
