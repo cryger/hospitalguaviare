@@ -97,6 +97,7 @@ export class CmsLocalDataSource extends CmsDataSource {
       .then(() => this.semillaBitacora())
       .then(() => this.cotizacionesDic2026())
       .then(() => this.imagenesServiciosDic2026())
+      .then(() => this.imagenesServiciosV2Dic2026())
       .finally(() => this.guardarLotePorPartes());
   }
 
@@ -872,6 +873,45 @@ export class CmsLocalDataSource extends CmsDataSource {
         cambioM = true;
       }
       const e = entradas.find((x) => x.slug === slug);
+      if (e && e.imagenDestacadaId !== m.id) { e.imagenDestacadaId = m.id; e.actualizadoEn = t; cambioE = true; }
+    }
+
+    if (cambioM) this.escribir('multimedia', media);
+    if (cambioE) this.escribir('entradas', entradas);
+    this.almacen.setItem(clave, '1');
+  }
+
+  /** Agrega/actualiza las fotos de Trabajo social y SIAU (una vez por navegador). */
+  private imagenesServiciosV2Dic2026(): void {
+    const clave = this.prefijo + 'imagenes-servicios-v2-dic-2026';
+    if (this.almacen.getItem(clave) === '1') return;
+    const t = this.ahora();
+    const media = this.leer<CmsMultimedia>('multimedia');
+    const entradas = this.leer<CmsEntrada>('entradas');
+    let cambioM = false;
+    let cambioE = false;
+
+    // Trabajo social: reemplazar su foto por la nueva de acompañamiento
+    {
+      const vieja = '/assets/img/servicios/servicio-trabajo-social.jpg';
+      const nueva = '/assets/img/servicios/servicio-trabajo-social-2.jpg';
+      const alt = 'Trabajadora social acompañando a una paciente con su documentación en el hospital.';
+      let m = media.find((x) => x.url === nueva);
+      if (!m) {
+        const previa = media.find((x) => x.url === vieja);
+        if (previa) { previa.url = nueva; previa.nombre = 'servicio-trabajo-social-2.jpg'; previa.alt = alt; cambioM = true; m = previa; }
+        else { m = { id: this.nuevoId(media), nombre: 'servicio-trabajo-social-2.jpg', url: nueva, tipo: 'imagen', mime: 'image/jpeg', titulo: 'Trabajo social', alt, migradoDe: 'actualización imágenes de servicios (dic 2026)', creadoEn: t } as CmsMultimedia; media.push(m); cambioM = true; }
+      }
+      const e = entradas.find((x) => x.slug === 'trabajo-social');
+      if (e && m && e.imagenDestacadaId !== m.id) { e.imagenDestacadaId = m.id; e.actualizadoEn = t; cambioE = true; }
+    }
+
+    // SIAU: asignar su foto
+    {
+      const url = '/assets/img/servicios/servicio-siau.jpg';
+      let m = media.find((x) => x.url === url);
+      if (!m) { m = { id: this.nuevoId(media), nombre: 'servicio-siau.jpg', url, tipo: 'imagen', mime: 'image/jpeg', titulo: 'Servicio de Información y Atención al Usuario (SIAU)', alt: 'Funcionaria del SIAU orientando a una usuaria en el punto de atención al ciudadano.', migradoDe: 'actualización imágenes de servicios (dic 2026)', creadoEn: t } as CmsMultimedia; media.push(m); cambioM = true; }
+      const e = entradas.find((x) => x.slug === 'servicio-de-informacion-y-atencion-al-usuario');
       if (e && e.imagenDestacadaId !== m.id) { e.imagenDestacadaId = m.id; e.actualizadoEn = t; cambioE = true; }
     }
 

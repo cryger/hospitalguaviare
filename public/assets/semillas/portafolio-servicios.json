@@ -50,12 +50,12 @@
    "alt": "Médico revisando una ecografía en la Unidad de Cuidados Intermedios."
   },
   {
-   "nombre": "servicio-trabajo-social.jpg",
-   "url": "/assets/img/servicios/servicio-trabajo-social.jpg",
+   "nombre": "servicio-trabajo-social-2.jpg",
+   "url": "/assets/img/servicios/servicio-trabajo-social-2.jpg",
    "tipo": "imagen",
    "mime": "image/jpeg",
    "titulo": "Trabajo social",
-   "alt": "Equipo de trabajo social acompañando a una paciente hospitalizada."
+   "alt": "Trabajadora social acompañando a una paciente con su documentación en el hospital."
   },
   {
    "nombre": "servicio-terapia-fisica-respiratoria.jpg",
@@ -64,6 +64,14 @@
    "mime": "image/jpeg",
    "titulo": "Terapia física y respiratoria",
    "alt": "Profesional aplicando terapia respiratoria a un paciente pediátrico."
+  },
+  {
+   "nombre": "servicio-siau.jpg",
+   "url": "/assets/img/servicios/servicio-siau.jpg",
+   "tipo": "imagen",
+   "mime": "image/jpeg",
+   "titulo": "Servicio de Información y Atención al Usuario (SIAU)",
+   "alt": "Funcionaria del SIAU orientando a una usuaria en el punto de atención al ciudadano."
   }
  ],
  "entradas": [
@@ -228,7 +236,7 @@
    "soloSiVacia": false,
    "fecha": null,
    "adjuntos": [],
-   "destacada": "/assets/img/servicios/servicio-trabajo-social.jpg",
+   "destacada": "/assets/img/servicios/servicio-trabajo-social-2.jpg",
    "categoria": "Atención al usuario",
    "portada": false
   },
@@ -243,7 +251,7 @@
    "soloSiVacia": false,
    "fecha": null,
    "adjuntos": [],
-   "destacada": null,
+   "destacada": "/assets/img/servicios/servicio-siau.jpg",
    "categoria": "Atención al usuario",
    "portada": false
   }
