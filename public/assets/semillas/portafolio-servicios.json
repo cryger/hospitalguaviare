@@ -2,36 +2,68 @@
  "origen": "esehospitalguaviare.gov.co (Portafolio de servicios)",
  "multimedia": [
   {
-   "nombre": "servicio-consulta-externa.jpeg",
-   "url": "https://esehospitalguaviare.gov.co/resourses/imgServicios/consulta.jpeg",
+   "nombre": "servicio-consulta-externa.jpg",
+   "url": "/assets/img/servicios/servicio-consulta-externa.jpg",
    "tipo": "imagen",
    "mime": "image/jpeg",
    "titulo": "Consulta externa",
-   "alt": "Profesional de la salud atendiendo a un paciente en un consultorio de consulta externa del hospital."
+   "alt": "Médica auscultando a un bebé en el consultorio de consulta externa."
   },
   {
    "nombre": "servicio-urgencias.jpg",
-   "url": "https://esehospitalguaviare.gov.co/resourses/imgServicios/urgencias.jpg",
+   "url": "/assets/img/servicios/servicio-urgencias.jpg",
    "tipo": "imagen",
    "mime": "image/jpeg",
    "titulo": "Urgencias",
-   "alt": "Servicio de urgencias de la E.S.E. Hospital San José del Guaviare."
+   "alt": "Equipo asistencial y conductores junto a la ambulancia del servicio de urgencias."
   },
   {
-   "nombre": "servicio-hospitalizacion.jpeg",
-   "url": "https://esehospitalguaviare.gov.co/resourses/imgServicios/hospitalizados.jpeg",
+   "nombre": "servicio-hospitalizacion.jpg",
+   "url": "/assets/img/servicios/servicio-hospitalizacion.jpg",
    "tipo": "imagen",
    "mime": "image/jpeg",
    "titulo": "Hospitalización",
-   "alt": "Personal de enfermería atendiendo a un paciente hospitalizado."
+   "alt": "Personal de enfermería en el área de hospitalización con una camilla."
   },
   {
-   "nombre": "servicio-cirugia.jpeg",
-   "url": "https://esehospitalguaviare.gov.co/resourses/imgServicios/cirugia.jpeg",
+   "nombre": "servicio-cirugia.jpg",
+   "url": "/assets/img/servicios/servicio-cirugia.jpg",
    "tipo": "imagen",
    "mime": "image/jpeg",
    "titulo": "Cirugía",
-   "alt": "Equipo quirúrgico realizando un procedimiento en una de las salas de cirugía."
+   "alt": "Equipo quirúrgico realizando una cirugía laparoscópica en sala de cirugía."
+  },
+  {
+   "nombre": "servicio-atencion-del-parto.jpg",
+   "url": "/assets/img/servicios/servicio-atencion-del-parto.jpg",
+   "tipo": "imagen",
+   "mime": "image/jpeg",
+   "titulo": "Atención del parto",
+   "alt": "Personal de enfermería del área materno infantil sosteniendo a dos recién nacidos."
+  },
+  {
+   "nombre": "servicio-unidad-cuidados-intermedios.jpg",
+   "url": "/assets/img/servicios/servicio-unidad-cuidados-intermedios.jpg",
+   "tipo": "imagen",
+   "mime": "image/jpeg",
+   "titulo": "Unidad de Cuidados Intermedios (UCIM)",
+   "alt": "Médico revisando una ecografía en la Unidad de Cuidados Intermedios."
+  },
+  {
+   "nombre": "servicio-trabajo-social.jpg",
+   "url": "/assets/img/servicios/servicio-trabajo-social.jpg",
+   "tipo": "imagen",
+   "mime": "image/jpeg",
+   "titulo": "Trabajo social",
+   "alt": "Equipo de trabajo social acompañando a una paciente hospitalizada."
+  },
+  {
+   "nombre": "servicio-terapia-fisica-respiratoria.jpg",
+   "url": "/assets/img/servicios/servicio-terapia-fisica-respiratoria.jpg",
+   "tipo": "imagen",
+   "mime": "image/jpeg",
+   "titulo": "Terapia física y respiratoria",
+   "alt": "Profesional aplicando terapia respiratoria a un paciente pediátrico."
   }
  ],
  "entradas": [
@@ -46,7 +78,7 @@
    "soloSiVacia": false,
    "fecha": null,
    "adjuntos": [],
-   "destacada": "https://esehospitalguaviare.gov.co/resourses/imgServicios/consulta.jpeg",
+   "destacada": "/assets/img/servicios/servicio-consulta-externa.jpg",
    "categoria": "Consulta externa",
    "portada": true
   },
@@ -61,7 +93,7 @@
    "soloSiVacia": false,
    "fecha": null,
    "adjuntos": [],
-   "destacada": "https://esehospitalguaviare.gov.co/resourses/imgServicios/urgencias.jpg",
+   "destacada": "/assets/img/servicios/servicio-urgencias.jpg",
    "categoria": "Urgencias",
    "portada": true
   },
@@ -76,7 +108,7 @@
    "soloSiVacia": false,
    "fecha": null,
    "adjuntos": [],
-   "destacada": "https://esehospitalguaviare.gov.co/resourses/imgServicios/hospitalizados.jpeg",
+   "destacada": "/assets/img/servicios/servicio-hospitalizacion.jpg",
    "categoria": "Internación",
    "portada": true
   },
@@ -91,7 +123,7 @@
    "soloSiVacia": false,
    "fecha": null,
    "adjuntos": [],
-   "destacada": "https://esehospitalguaviare.gov.co/resourses/imgServicios/cirugia.jpeg",
+   "destacada": "/assets/img/servicios/servicio-cirugia.jpg",
    "categoria": "Cirugía",
    "portada": true
   },
@@ -106,7 +138,7 @@
    "soloSiVacia": false,
    "fecha": null,
    "adjuntos": [],
-   "destacada": null,
+   "destacada": "/assets/img/servicios/servicio-atencion-del-parto.jpg",
    "categoria": "Internación",
    "portada": true
   },
@@ -121,7 +153,7 @@
    "soloSiVacia": false,
    "fecha": null,
    "adjuntos": [],
-   "destacada": null,
+   "destacada": "/assets/img/servicios/servicio-unidad-cuidados-intermedios.jpg",
    "categoria": "Internación",
    "portada": false
   },
@@ -181,7 +213,7 @@
    "soloSiVacia": false,
    "fecha": null,
    "adjuntos": [],
-   "destacada": null,
+   "destacada": "/assets/img/servicios/servicio-terapia-fisica-respiratoria.jpg",
    "categoria": "Apoyo diagnóstico y terapéutico",
    "portada": true
   },
@@ -196,7 +228,7 @@
    "soloSiVacia": false,
    "fecha": null,
    "adjuntos": [],
-   "destacada": null,
+   "destacada": "/assets/img/servicios/servicio-trabajo-social.jpg",
    "categoria": "Atención al usuario",
    "portada": false
   },
