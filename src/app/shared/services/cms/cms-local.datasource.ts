@@ -14,6 +14,7 @@ import { COTIZACIONES_SEMILLA, VACANTES_SEMILLA } from './cms-semilla-modulos';
 import { ENTRADAS_PIE, EntradaPieSemilla } from './cms-semilla-pie';
 import { EVENTOS_SEMILLA } from './cms-semilla-eventos';
 import { BANNERS_SEMILLA } from './cms-semilla-slider';
+import { Banner } from '../../models/slider/banner';
 import { ENTRADAS_ENTIDAD } from './cms-semilla-entidad';
 import { categoriaSugerida } from '../../utils/categorias';
 
@@ -71,6 +72,7 @@ export class CmsLocalDataSource extends CmsDataSource {
     this.sembrarModulos();
     this.sembrarEventos();
     this.sembrarColeccion('banners', 'slider-semilla', BANNERS_SEMILLA);
+    this.sliderEquipoDic2026();
     this.actualizarSemilla();
     this.sembrarEntradasFijas('pie-semilla', ENTRADAS_PIE);
     this.sembrarEntradasFijas('entidad-semilla', ENTRADAS_ENTIDAD);
@@ -817,6 +819,21 @@ export class CmsLocalDataSource extends CmsDataSource {
   }
 
   /** Siembra una colección una sola vez (si está vacía) */
+  /** Reemplaza el slider del inicio por las fotos del talento humano (una vez por navegador). */
+  private sliderEquipoDic2026(): void {
+    const clave = this.prefijo + 'slider-equipo-dic-2026';
+    if (this.almacen.getItem(clave) === '1') return;
+    const t = this.ahora();
+    const banners: Banner[] = this.leer<Banner>('banners').map((b) => ({ ...b, estado: 'borrador' as const }));
+    for (const n of BANNERS_SEMILLA) {
+      const i = banners.findIndex((b) => b.imagenUrl === n.imagenUrl);
+      if (i >= 0) banners[i] = { ...banners[i], ...n };
+      else banners.push({ ...n, id: this.nuevoId(banners), creadoEn: t, actualizadoEn: t });
+    }
+    this.escribir('banners', banners);
+    this.almacen.setItem(clave, '1');
+  }
+
   private sembrarColeccion(c: CmsColeccion, nombre: string, datos: object[]): void {
     const clave = this.prefijo + nombre;
     if (this.almacen.getItem(clave) === '1') return;
