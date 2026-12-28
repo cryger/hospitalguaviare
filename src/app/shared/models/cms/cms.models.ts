@@ -31,6 +31,10 @@ export interface CmsPagina {
   orden: number;
   visibleEnMenu: boolean;
   estado: EstadoPagina;
+  /** Imagen de portada (hero) opcional que se muestra bajo el encabezado de la página. */
+  imagenHero?: string;
+  /** Imágenes para un carrusel/slide de portada opcional, bajo el encabezado de la página. */
+  imagenesSlide?: string[];
   migradoDe?: string;
   creadoEn: string;
   actualizadoEn: string;

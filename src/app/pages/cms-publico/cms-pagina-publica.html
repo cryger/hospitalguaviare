@@ -93,6 +93,16 @@
   </header>
   }
 
+  @if (p.imagenHero) {
+    <figure class="pagina-hero">
+      <img [appImagen]="p.imagenHero" [anchoMaximo]="1600" sizes="(max-width: 980px) 100vw, 980px" alt="" loading="eager" />
+    </figure>
+  }
+
+  @if (p.imagenesSlide?.length) {
+    <app-pagina-slide [imagenes]="p.imagenesSlide!" />
+  }
+
   <!-- El contenido espera a las entradas; encabezado y subpáginas ya se ven -->
   @if (!cargado()) {
     @if (p.plantilla === 'esquema') {
@@ -300,27 +310,6 @@
 
     @case ('servicios') {
       <!-- Portafolio de servicios: tarjetas filtrables por grupo (Entradas › Grupo del servicio) -->
-      @if (p.slug === 'portafolio-de-servicios') {
-        <aside class="portafolio-preview">
-          <button type="button" class="pp-portada" (click)="verPortafolio()" aria-label="Leer el portafolio de servicios en línea">
-            <img src="/assets/docs/portafolio-portada.jpg" alt="Portada del Portafolio de servicios de la E.S.E. Hospital San José del Guaviare" loading="lazy" />
-            <span class="pp-lupa" aria-hidden="true">🔍</span>
-          </button>
-          <div class="pp-info">
-            <h2>Portafolio de servicios</h2>
-            <p>Consulte en línea el portafolio completo de la E.S.E. Hospital San José del Guaviare (20 páginas), o descárguelo en PDF.</p>
-            <div class="pp-acciones">
-              <button type="button" class="descargar-portafolio" (click)="verPortafolio()">
-                <span class="dp-icono" aria-hidden="true">📖</span><span>Leer en línea</span>
-              </button>
-              <a class="descargar-portafolio secundario" href="/assets/docs/portafolio-de-servicios.pdf"
-                 download="Portafolio de servicios - E.S.E. Hospital San José del Guaviare.pdf" target="_blank" rel="noopener">
-                <span class="dp-icono" aria-hidden="true">⬇</span><span>Descargar <small>(PDF)</small></span>
-              </a>
-            </div>
-          </div>
-        </aside>
-      }
       @if (gruposServicios().length > 1) {
         <nav class="filtro-grupos" aria-label="Filtrar servicios por grupo">
           <button type="button" [class.activa]="!grupoServicio()" [attr.aria-pressed]="!grupoServicio()" (click)="grupoServicio.set('')">

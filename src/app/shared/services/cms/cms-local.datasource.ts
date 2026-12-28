@@ -104,6 +104,9 @@ export class CmsLocalDataSource extends CmsDataSource {
       .then(() => this.portadaMisionV2())
       .then(() => this.portadaMisionV3())
       .then(() => this.portadaMisionV4())
+      .then(() => this.portadaResenaHistorica())
+      .then(() => this.heroTalentoHumano())
+      .then(() => this.slideSedesHorarios())
       .finally(() => this.guardarLotePorPartes());
   }
 
@@ -1027,6 +1030,52 @@ export class CmsLocalDataSource extends CmsDataSource {
       if (viejas.includes(m.url)) { m.url = '/assets/img/paginas/mision-vision-v4.jpg'; m.nombre = 'mision-vision-v4.jpg'; ch = true; }
     }
     if (ch) this.escribir('multimedia', media);
+    this.almacen.setItem(clave, '1');
+  }
+
+  /** Portada de Reseña histórica: foto del equipo de profesionales (una vez por navegador). */
+  private portadaResenaHistorica(): void {
+    const clave = this.prefijo + 'portada-resena-historica';
+    if (this.almacen.getItem(clave) === '1') return;
+    const url = '/assets/img/paginas/resena-historica.jpg';
+    const alt = 'Equipo de profesionales de la E.S.E. Hospital San José del Guaviare.';
+    const t = this.ahora();
+    const entradas = this.leer<CmsEntrada>('entradas');
+    const media = this.leer<CmsMultimedia>('multimedia');
+    const e = entradas.find((x) => x.slug === 'nuestra-historia');
+    if (e) {
+      let m = e.imagenDestacadaId ? media.find((x) => x.id === e.imagenDestacadaId) : undefined;
+      if (m) { m.url = url; m.nombre = 'resena-historica.jpg'; m.alt = alt; this.escribir('multimedia', media); }
+      else {
+        m = { id: this.nuevoId(media), nombre: 'resena-historica.jpg', url, tipo: 'imagen', mime: 'image/jpeg', titulo: 'Reseña histórica', alt, migradoDe: 'imágenes de páginas (dic 2026)', creadoEn: t } as CmsMultimedia;
+        media.push(m); this.escribir('multimedia', media);
+        e.imagenDestacadaId = m.id; e.actualizadoEn = t; this.escribir('entradas', entradas);
+      }
+    }
+    this.almacen.setItem(clave, '1');
+  }
+
+  /** Hero de la página Talento humano: foto del grupo de colaboradores (una vez por navegador). */
+  private heroTalentoHumano(): void {
+    const clave = this.prefijo + 'hero-talento-humano';
+    if (this.almacen.getItem(clave) === '1') return;
+    const url = '/assets/img/paginas/talento-humano.jpg';
+    const paginas = this.leer<CmsPagina>('paginas');
+    const p = paginas.find((x) => x.slug === 'talento-humano');
+    if (p && p.imagenHero !== url) { p.imagenHero = url; p.actualizadoEn = this.ahora(); this.escribir('paginas', paginas); }
+    this.almacen.setItem(clave, '1');
+  }
+
+  /** Slide de portada de la página Sedes y horarios: ambulancia y atención a la gestante (una vez por navegador). */
+  private slideSedesHorarios(): void {
+    const clave = this.prefijo + 'slide-sedes-horarios';
+    if (this.almacen.getItem(clave) === '1') return;
+    const urls = ['/assets/img/paginas/sedes-1.jpg', '/assets/img/paginas/sedes-2.jpg'];
+    const paginas = this.leer<CmsPagina>('paginas');
+    const p = paginas.find((x) => x.slug === 'sedes-y-horarios');
+    if (p && JSON.stringify(p.imagenesSlide ?? []) !== JSON.stringify(urls)) {
+      p.imagenesSlide = urls; p.actualizadoEn = this.ahora(); this.escribir('paginas', paginas);
+    }
     this.almacen.setItem(clave, '1');
   }
 

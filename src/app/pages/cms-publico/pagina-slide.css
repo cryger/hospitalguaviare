@@ -1,0 +1,59 @@
+:host { display: block; }
+
+.slide {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  margin: 0 0 1.75rem;
+  box-shadow: 0 2px 12px rgba(16, 42, 86, .12);
+  background: #e9eef6;
+}
+
+.slide-pista { display: flex; transition: transform .5s ease; }
+.slide-item { flex: 0 0 100%; margin: 0; }
+.slide-item img { display: block; width: 100%; height: auto; }
+
+.slide-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .85);
+  color: #0043a9;
+  font-size: 1.7rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, .25);
+  transition: background .2s ease;
+}
+.slide-nav:hover { background: #fff; }
+.slide-nav.prev { left: .6rem; }
+.slide-nav.next { right: .6rem; }
+
+.slide-puntos {
+  position: absolute;
+  bottom: .7rem;
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: .4rem;
+  justify-content: center;
+}
+.slide-puntos button {
+  width: .6rem;
+  height: .6rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .6);
+  cursor: pointer;
+  transition: width .2s ease, background .2s ease;
+}
+.slide-puntos button.activo { background: #fff; width: 1.3rem; border-radius: .3rem; }
+
+@media (max-width: 600px) {
+  .slide-nav { width: 2.1rem; height: 2.1rem; font-size: 1.3rem; }
+}

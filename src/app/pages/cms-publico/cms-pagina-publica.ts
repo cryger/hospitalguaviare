@@ -15,6 +15,7 @@ import { ServiciosTarjetas } from '../../componentes/servicios-tarjetas/servicio
 import { IconoCms } from '../../shared/components/icono-cms/icono-cms';
 import { Organigrama } from './organigrama';
 import { SedesHorarios } from './sedes-horarios';
+import { PaginaSlide } from './pagina-slide';
 import { PlataformaEstrategica } from './plataforma-estrategica';
 import { DirectorioInstitucional } from './directorio-institucional';
 import { MapaProcesos } from './mapa-procesos';
@@ -65,7 +66,7 @@ type Orden = 'predeterminado' | 'recientes' | 'antiguas' | 'az';
 
 @Component({
   selector: 'app-cms-pagina-publica',
-  imports: [EsquemaPublicacion, PaginaSecciones, ImagenOptimizada, RouterLink, DatePipe, NgTemplateOutlet, CmsMediaPublica, BuscadorGovco, CalendarioEventos, ResenaHistorica, ServiciosTarjetas, IconoCms, Organigrama, SedesHorarios, PlataformaEstrategica, DirectorioInstitucional, MapaProcesos, PreguntasFrecuentes, Glosario],
+  imports: [EsquemaPublicacion, PaginaSecciones, ImagenOptimizada, RouterLink, DatePipe, NgTemplateOutlet, CmsMediaPublica, BuscadorGovco, CalendarioEventos, ResenaHistorica, ServiciosTarjetas, IconoCms, Organigrama, SedesHorarios, PaginaSlide, PlataformaEstrategica, DirectorioInstitucional, MapaProcesos, PreguntasFrecuentes, Glosario],
   templateUrl: './cms-pagina-publica.html',
   styleUrls: ['./cms-pagina-publica.css', './cms-listados.css'],
 })
@@ -291,7 +292,7 @@ export class CmsPaginaPublica {
 
   readonly subpaginas = computed(() => {
     const p = this.pagina();
-    return p ? this.cms.hijasPublicas(p.id).filter((s) => s.visibleEnMenu !== false) : [];
+    return p ? this.cms.hijasPublicas(p.id) : [];
   });
 
   /** Todas las imágenes y videos de la página (plantilla galería) */
@@ -426,11 +427,6 @@ export class CmsPaginaPublica {
 
   documentos(e: CmsEntrada): CmsMultimedia[] {
     return this.adjuntos(e).filter((m) => m.tipo === 'documento' || m.tipo === 'otro' || m.tipo === 'audio');
-  }
-
-  /** Abre el Portafolio de servicios (PDF) en el visor del portal, para leerlo sin descargar. */
-  verPortafolio(): void {
-    this.visor.abrir({ url: '/assets/docs/portafolio-de-servicios.pdf', titulo: 'Portafolio de servicios', nombre: 'portafolio-de-servicios.pdf', mime: 'application/pdf' });
   }
 
   /** Abre el visor con el archivo; las flechas recorren los demás archivos del listado filtrado */
