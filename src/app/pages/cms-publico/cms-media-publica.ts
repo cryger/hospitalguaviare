@@ -13,7 +13,7 @@ import { ImagenOptimizada } from '../../shared/directives/imagen-optimizada.dire
       @switch (m.tipo) {
         @case ('imagen') {
           <figure class="figura">
-            <img [appImagen]="m.url" [anchoMaximo]="1200" sizes="(max-width: 576px) 100vw, 800px" [alt]="m.alt || m.titulo || ''" loading="lazy" />
+            <img [appImagen]="m.url" [anchoMaximo]="1920" sizes="(max-width: 576px) 100vw, 800px" [alt]="m.alt || m.titulo || ''" loading="lazy" />
             @if (m.descripcion) { <figcaption>{{ m.descripcion }}</figcaption> }
           </figure>
         }
