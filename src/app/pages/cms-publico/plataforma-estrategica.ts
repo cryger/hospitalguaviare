@@ -4,6 +4,7 @@ import { CmsEntrada, CmsMultimedia } from '../../shared/models/cms/cms.models';
 import { normalizar } from '../../shared/utils/busqueda';
 import { IconoCms } from '../../shared/components/icono-cms/icono-cms';
 import { VisorDocumentos } from '../../shared/components/visor-documentos/visor-documentos.service';
+import { ImagenOptimizada } from '../../shared/directives/imagen-optimizada.directive';
 
 /** Secciones de la plataforma estratégica (campo «Sección» de la entrada en el dashboard) */
 export const SECCIONES_PLATAFORMA = [
@@ -54,7 +55,7 @@ const ICONOS_VALORES: [RegExp, string][] = [
  */
 @Component({
   selector: 'app-plataforma-estrategica',
-  imports: [IconoCms],
+  imports: [IconoCms, ImagenOptimizada],
   templateUrl: './plataforma-estrategica.html',
   styleUrl: './plataforma-estrategica.css',
 })
@@ -79,6 +80,14 @@ export class PlataformaEstrategica {
   private de(s: SeccionPlataforma): CmsEntrada[] {
     return this.entradas().filter((e) => this.seccionDe(e) === s);
   }
+
+  /** Imagen de portada de la página (imagen destacada de la entrada principal). */
+  readonly imagen = computed<CmsMultimedia | null>(() => {
+    const e = this.entradas().find((x) => x.imagenDestacadaId);
+    const id = e?.imagenDestacadaId;
+    const m = id ? this.cms.multimediaPorId().get(id) : undefined;
+    return m && m.tipo === 'imagen' ? m : null;
+  });
 
   readonly mision = computed(() => this.declaracion(this.de('Misión')[0], 'govco:bullseye'));
   readonly vision = computed(() => this.declaracion(this.de('Visión')[0], 'govco:eye'));
