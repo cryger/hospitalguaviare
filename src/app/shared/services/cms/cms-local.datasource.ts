@@ -103,6 +103,7 @@ export class CmsLocalDataSource extends CmsDataSource {
       .then(() => this.imagenesPaginasDic2026())
       .then(() => this.portadaMisionV2())
       .then(() => this.portadaMisionV3())
+      .then(() => this.portadaMisionV4())
       .finally(() => this.guardarLotePorPartes());
   }
 
@@ -984,7 +985,7 @@ export class CmsLocalDataSource extends CmsDataSource {
       if (e && e.imagenDestacadaId !== m.id) { e.imagenDestacadaId = m.id; e.actualizadoEn = t; cambioE = true; }
     };
     asignar('alianza-de-usuarios', '/assets/img/paginas/alianza-de-usuarios.jpg', 'Alianza de usuarios', 'Jornada de la Alianza de usuarios con familias de la comunidad en la E.S.E. Hospital San José del Guaviare.');
-    asignar('mision-vision-funciones-y-deberes', '/assets/img/paginas/mision-vision-v3.jpg', 'Misión y visión', 'Equipo humano de la E.S.E. Hospital San José del Guaviare.');
+    asignar('mision-vision-funciones-y-deberes', '/assets/img/paginas/mision-vision-v4.jpg', 'Misión y visión', 'Equipo humano de la E.S.E. Hospital San José del Guaviare.');
     if (cambioM) this.escribir('multimedia', media);
     if (cambioE) this.escribir('entradas', entradas);
     this.almacen.setItem(clave, '1');
@@ -996,7 +997,7 @@ export class CmsLocalDataSource extends CmsDataSource {
     if (this.almacen.getItem(clave) === '1') return;
     const media = this.leer<CmsMultimedia>('multimedia');
     const m = media.find((x) => x.url === '/assets/img/paginas/mision-vision.jpg');
-    if (m) { m.url = '/assets/img/paginas/mision-vision-v3.jpg'; m.nombre = 'mision-vision-v3.jpg'; this.escribir('multimedia', media); }
+    if (m) { m.url = '/assets/img/paginas/mision-vision-v4.jpg'; m.nombre = 'mision-vision-v4.jpg'; this.escribir('multimedia', media); }
     this.almacen.setItem(clave, '1');
   }
 
@@ -1008,8 +1009,22 @@ export class CmsLocalDataSource extends CmsDataSource {
     let ch = false;
     for (const m of media) {
       if (m.url === '/assets/img/paginas/mision-vision.jpg' || m.url === '/assets/img/paginas/mision-vision-v2.jpg') {
-        m.url = '/assets/img/paginas/mision-vision-v3.jpg'; m.nombre = 'mision-vision-v3.jpg'; ch = true;
+        m.url = '/assets/img/paginas/mision-vision-v4.jpg'; m.nombre = 'mision-vision-v4.jpg'; ch = true;
       }
+    }
+    if (ch) this.escribir('multimedia', media);
+    this.almacen.setItem(clave, '1');
+  }
+
+  /** Portada de Misión y visión apaisada (banner ~2:1), una vez por navegador. */
+  private portadaMisionV4(): void {
+    const clave = this.prefijo + 'portada-mision-v4';
+    if (this.almacen.getItem(clave) === '1') return;
+    const viejas = ['/assets/img/paginas/mision-vision.jpg', '/assets/img/paginas/mision-vision-v2.jpg', '/assets/img/paginas/mision-vision-v3.jpg'];
+    const media = this.leer<CmsMultimedia>('multimedia');
+    let ch = false;
+    for (const m of media) {
+      if (viejas.includes(m.url)) { m.url = '/assets/img/paginas/mision-vision-v4.jpg'; m.nombre = 'mision-vision-v4.jpg'; ch = true; }
     }
     if (ch) this.escribir('multimedia', media);
     this.almacen.setItem(clave, '1');
