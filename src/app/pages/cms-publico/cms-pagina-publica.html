@@ -84,7 +84,19 @@
   @let p = pagina()!;
   <!-- El esquema de publicación dibuja su propio encabezado destacado -->
   @if (p.plantilla !== 'esquema') {
-    @if (p.imagenHero) {
+    @if (p.imagenHero && p.imagenHeroVertical) {
+      <!-- Imagen vertical: encabezado en tarjeta y foto completa en tamaño moderado -->
+      <header class="pagina-head">
+        @if (padre(); as pa) {
+          <a class="antetitulo" [routerLink]="cms.rutaPagina(pa.id)">{{ pa.titulo }}</a>
+        }
+        <h1>@if (p.icono) { <app-icono-cms class="h1-icono" [valor]="p.icono" /> }{{ p.titulo }}</h1>
+        @if (p.descripcion) { <p class="lead">{{ p.descripcion }}</p> }
+      </header>
+      <figure class="pagina-hero compacta">
+        <img [appImagen]="p.imagenHero" [anchoMaximo]="1000" sizes="(max-width: 520px) 100vw, 480px" alt="" loading="eager" />
+      </figure>
+    } @else if (p.imagenHero) {
       <!-- Encabezado con título y descripción sobre la imagen (estilo portada) -->
       <header class="pagina-hero con-titulo">
         <img [appImagen]="p.imagenHero" [anchoMaximo]="1600" sizes="(max-width: 980px) 100vw, 980px" alt="" loading="eager" />
