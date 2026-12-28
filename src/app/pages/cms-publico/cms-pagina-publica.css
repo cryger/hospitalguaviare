@@ -35,8 +35,12 @@ h1 { color: var(--azul); font-size: 2rem; font-weight: 700; margin: 0 0 .5rem; l
 a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #ffab00; outline-offset: 2px; }
 
 .pagina-head { margin-bottom: 1rem; }
-.pagina-hero { margin: 0 0 1.75rem; }
-.pagina-hero img { display: block; width: 100%; height: auto; border-radius: 1rem; box-shadow: 0 2px 12px rgba(16, 42, 86, .12); }
+.pagina-hero { position: relative; margin: 0 0 1.75rem; border-radius: 1rem; overflow: hidden; box-shadow: 0 2px 12px rgba(16, 42, 86, .12); }
+.pagina-hero img { display: block; width: 100%; height: auto; }
+.pagina-hero::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 35%, rgba(4, 24, 66, .82) 100%);
+}
 .bloque { margin-top: 2.25rem; }
 .h-seccion { font-size: 1.3rem; color: var(--azul); margin: 0 0 1rem; padding-bottom: .4rem; border-bottom: 2px solid #e5eefc; }
 .centro { text-align: center; margin-top: 1.5rem; }
