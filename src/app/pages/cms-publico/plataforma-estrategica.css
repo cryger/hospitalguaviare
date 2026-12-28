@@ -148,7 +148,6 @@
   .v-tarjeta, .v-tarjeta:hover { transition: none; transform: none; }
 }
 
-
-/* Portada de la página (imagen destacada) */
-.pe-hero{margin:0 0 1.75rem;border-radius:.9rem;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.14)}
-.pe-hero img{display:block;width:100%;height:auto}
+/* Imagen de portada de la sección Valores corporativos */
+.v-hero { margin: 0 0 1.5rem; border-radius: 1rem; overflow: hidden; box-shadow: 0 2px 12px rgba(16, 42, 86, .12); }
+.v-hero img { display: block; width: 100%; height: auto; }
