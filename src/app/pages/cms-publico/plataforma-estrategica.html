@@ -71,11 +71,6 @@
             <p>{{ g.id === 'valores' ? 'Guían el actuar de quienes trabajamos en el hospital, en cada atención y cada decisión.' : 'Orientan la gestión institucional.' }}</p>
           </div>
         </header>
-        @if (g.id === 'valores' && imagenValores(); as img) {
-          <figure class="v-hero">
-            <img [appImagen]="img.url" [anchoMaximo]="1600" sizes="(max-width: 980px) 100vw, 980px" [alt]="img.alt || ''" loading="lazy" />
-          </figure>
-        }
         <ul class="v-grilla">
           @for (it of g.lista; track it.nombre; let i = $index) {
             <li class="v-tarjeta" [style.--i]="i">

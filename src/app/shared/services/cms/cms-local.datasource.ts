@@ -107,7 +107,7 @@ export class CmsLocalDataSource extends CmsDataSource {
       .then(() => this.portadaResenaHistorica())
       .then(() => this.heroTalentoHumano())
       .then(() => this.slideSedesHorarios())
-      .then(() => this.imagenValoresCorporativos())
+      .then(() => this.heroEticaTransparencia())
       .finally(() => this.guardarLotePorPartes());
   }
 
@@ -1080,25 +1080,14 @@ export class CmsLocalDataSource extends CmsDataSource {
     this.almacen.setItem(clave, '1');
   }
 
-  /** Imagen de la sección Valores corporativos (plataforma estratégica) (una vez por navegador). */
-  private imagenValoresCorporativos(): void {
-    const clave = this.prefijo + 'imagen-valores-corporativos';
+  /** Hero de la página Ética y transparencia: enfermera con recién nacido (una vez por navegador). */
+  private heroEticaTransparencia(): void {
+    const clave = this.prefijo + 'hero-etica-transparencia';
     if (this.almacen.getItem(clave) === '1') return;
-    const url = '/assets/img/paginas/valores-corporativos.jpg';
-    const alt = 'Colaboradora de la E.S.E. Hospital San José del Guaviare en su puesto de trabajo.';
-    const t = this.ahora();
-    const entradas = this.leer<CmsEntrada>('entradas');
-    const media = this.leer<CmsMultimedia>('multimedia');
-    const e = entradas.find((x) => x.slug === 'valores-corporativos');
-    if (e) {
-      let m = e.imagenDestacadaId ? media.find((x) => x.id === e.imagenDestacadaId) : undefined;
-      if (m) { m.url = url; m.nombre = 'valores-corporativos.jpg'; m.alt = alt; this.escribir('multimedia', media); }
-      else {
-        m = { id: this.nuevoId(media), nombre: 'valores-corporativos.jpg', url, tipo: 'imagen', mime: 'image/jpeg', titulo: 'Valores corporativos', alt, migradoDe: 'imágenes de páginas (dic 2026)', creadoEn: t } as CmsMultimedia;
-        media.push(m); this.escribir('multimedia', media);
-        e.imagenDestacadaId = m.id; e.actualizadoEn = t; this.escribir('entradas', entradas);
-      }
-    }
+    const url = '/assets/img/paginas/etica-y-transparencia.jpg';
+    const paginas = this.leer<CmsPagina>('paginas');
+    const p = paginas.find((x) => x.slug === 'etica-y-transparencia');
+    if (p && p.imagenHero !== url) { p.imagenHero = url; p.actualizadoEn = this.ahora(); this.escribir('paginas', paginas); }
     this.almacen.setItem(clave, '1');
   }
 
