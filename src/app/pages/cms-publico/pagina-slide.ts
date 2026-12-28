@@ -21,8 +21,8 @@ import { IconoCms } from '../../shared/components/icono-cms/icono-cms';
         <div class="slide-pista" [style.transform]="'translateX(-' + indice() * 100 + '%)'">
           @for (src of imagenes(); track src; let i = $index) {
             <figure class="slide-item">
-              <img [appImagen]="src" [anchoMaximo]="1600" sizes="(max-width: 980px) 100vw, 980px"
-                   alt="" [attr.loading]="i === 0 ? 'eager' : 'lazy'" />
+              <img [appImagen]="src" [anchoMaximo]="1920" sizes="100vw"
+                   alt="" [attr.loading]="i === 0 ? 'eager' : 'lazy'" [attr.fetchpriority]="i === 0 ? 'high' : null" />
             </figure>
           }
         </div>

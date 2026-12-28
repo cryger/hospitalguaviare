@@ -87,7 +87,7 @@
     @if (p.imagenHero) {
       <!-- Encabezado con título y descripción sobre la imagen (estilo portada) -->
       <header class="pagina-hero con-titulo">
-        <img [appImagen]="p.imagenHero" [anchoMaximo]="1600" sizes="(max-width: 980px) 100vw, 980px" alt="" loading="eager" />
+        <img [appImagen]="p.imagenHero" [anchoMaximo]="1920" sizes="100vw" alt="" fetchpriority="high" />
         <div class="pagina-hero-texto">
           @if (padre(); as pa) {
             <a class="antetitulo" [routerLink]="cms.rutaPagina(pa.id)">{{ pa.titulo }}</a>
