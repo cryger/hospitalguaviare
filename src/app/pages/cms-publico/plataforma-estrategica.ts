@@ -80,6 +80,15 @@ export class PlataformaEstrategica {
     return this.entradas().filter((e) => this.seccionDe(e) === s);
   }
 
+  /** Imagen destacada (portada): primera entrada con imagen */
+  readonly imagen = computed(() => {
+    const mapa = this.cms.multimediaPorId();
+    for (const e of this.entradas()) {
+      const mm = e.imagenDestacadaId ? mapa.get(e.imagenDestacadaId) : null;
+      if (mm && mm.tipo === 'imagen') return mm;
+    }
+    return null;
+  });
   readonly mision = computed(() => this.declaracion(this.de('Misión')[0], 'govco:bullseye'));
   readonly vision = computed(() => this.declaracion(this.de('Visión')[0], 'govco:eye'));
 

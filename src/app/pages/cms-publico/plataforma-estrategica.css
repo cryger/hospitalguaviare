@@ -147,3 +147,8 @@
   .declaracion, .v-tarjeta { animation: none; }
   .v-tarjeta, .v-tarjeta:hover { transition: none; transform: none; }
 }
+
+
+/* Portada de la página (imagen destacada) */
+.pe-hero{margin:0 0 1.75rem;border-radius:.9rem;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.14)}
+.pe-hero img{display:block;width:100%;height:auto;max-height:430px;object-fit:cover}

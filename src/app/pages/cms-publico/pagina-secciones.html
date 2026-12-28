@@ -1,6 +1,9 @@
 @let est = estructura();
 
 <div class="ps">
+  @if (imagen(); as img) {
+    <figure class="ps-hero"><img [src]="img.url" [alt]="img.alt || pagina().titulo" loading="eager" /></figure>
+  }
   <!-- Presentación destacada -->
   @if (est.intro.length) {
     <section class="ps-destacado" aria-labelledby="ps-presentacion">

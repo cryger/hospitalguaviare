@@ -33,6 +33,12 @@ export class PaginaSecciones {
     const lista = this.entradas().filter((e) => e.contenido);
     return lista.find((e) => /<h3/i.test(e.contenido ?? '')) ?? [...lista].sort((a, b) => (b.contenido?.length ?? 0) - (a.contenido?.length ?? 0))[0] ?? null;
   });
+  /** Imagen destacada de la entrada principal (portada de la página) */
+  readonly imagen = computed(() => {
+    const id = this.principal()?.imagenDestacadaId;
+    const m = id ? this.cms.multimediaPorId().get(id) : null;
+    return m && m.tipo === 'imagen' ? m : null;
+  });
   readonly otras = computed(() => this.entradas().filter((e) => e !== this.principal()));
   readonly estructura = computed(() => leerSecciones(this.principal()?.contenido ?? ''));
 

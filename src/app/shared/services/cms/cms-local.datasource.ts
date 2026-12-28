@@ -100,6 +100,7 @@ export class CmsLocalDataSource extends CmsDataSource {
       .then(() => this.imagenesServiciosDic2026())
       .then(() => this.imagenesServiciosV2Dic2026())
       .then(() => this.imagenesServiciosV3Dic2026())
+      .then(() => this.imagenesPaginasDic2026())
       .finally(() => this.guardarLotePorPartes());
   }
 
@@ -954,6 +955,34 @@ export class CmsLocalDataSource extends CmsDataSource {
     }
     const e = entradas.find((x) => x.slug === 'laboratorio-clinico');
     if (e && e.imagenDestacadaId !== m.id) { e.imagenDestacadaId = m.id; e.actualizadoEn = t; cambioE = true; }
+    if (cambioM) this.escribir('multimedia', media);
+    if (cambioE) this.escribir('entradas', entradas);
+    this.almacen.setItem(clave, '1');
+  }
+
+  /** Portadas de páginas informativas: Alianza de usuarios y Misión y visión (una vez por navegador). */
+  private imagenesPaginasDic2026(): void {
+    const clave = this.prefijo + 'imagenes-paginas-dic-2026';
+    if (this.almacen.getItem(clave) === '1') return;
+    const t = this.ahora();
+    const media = this.leer<CmsMultimedia>('multimedia');
+    const paginas = this.leer<CmsPagina>('paginas');
+    const entradas = this.leer<CmsEntrada>('entradas');
+    let cambioM = false;
+    let cambioE = false;
+    const asignar = (paginaSlug: string, url: string, titulo: string, alt: string) => {
+      let m = media.find((x) => x.url === url);
+      if (!m) {
+        m = { id: this.nuevoId(media), nombre: url.split('/').pop() as string, url, tipo: 'imagen', mime: 'image/jpeg', titulo, alt, migradoDe: 'imágenes de páginas (dic 2026)', creadoEn: t } as CmsMultimedia;
+        media.push(m); cambioM = true;
+      }
+      const pg = paginas.find((p) => p.slug === paginaSlug);
+      if (!pg) return;
+      const e = entradas.find((x) => x.paginaId === pg.id);
+      if (e && e.imagenDestacadaId !== m.id) { e.imagenDestacadaId = m.id; e.actualizadoEn = t; cambioE = true; }
+    };
+    asignar('alianza-de-usuarios', '/assets/img/paginas/alianza-de-usuarios.jpg', 'Alianza de usuarios', 'Jornada de la Alianza de usuarios con familias de la comunidad en la E.S.E. Hospital San José del Guaviare.');
+    asignar('mision-vision-funciones-y-deberes', '/assets/img/paginas/mision-vision.jpg', 'Misión y visión', 'Equipo humano de la E.S.E. Hospital San José del Guaviare.');
     if (cambioM) this.escribir('multimedia', media);
     if (cambioE) this.escribir('entradas', entradas);
     this.almacen.setItem(clave, '1');

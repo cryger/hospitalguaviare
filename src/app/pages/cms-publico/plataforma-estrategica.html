@@ -1,4 +1,7 @@
 <div class="plataforma">
+  @if (imagen(); as img) {
+    <figure class="pe-hero"><img [src]="img.url" [alt]="img.alt || 'E.S.E. Hospital San José del Guaviare'" loading="eager" /></figure>
+  }
   <!-- ===== Misión y visión: de lo que somos hoy a lo que seremos ===== -->
   @if (mision() || vision()) {
     <section class="mv" aria-labelledby="pe-titulo">

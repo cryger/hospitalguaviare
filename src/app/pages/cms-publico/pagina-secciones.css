@@ -181,3 +181,8 @@
   .ps-tarjeta { transition: none; }
   .ps-tarjeta:hover { transform: none; }
 }
+
+
+/* Portada de la página (imagen destacada) */
+.ps-hero{margin:0 0 1.75rem;border-radius:.9rem;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.14)}
+.ps-hero img{display:block;width:100%;height:auto;max-height:430px;object-fit:cover}
