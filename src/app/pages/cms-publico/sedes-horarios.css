@@ -37,11 +37,12 @@
 .h-cabecera p { margin: .25rem 0 1rem; font-size: .88rem; color: #6b7280; }
 .h-grilla { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1rem; }
 .h-tarjeta {
-  --estado: #6b7280; --estado-bg: #f1f5f9;
+  --estado: #556070; --estado-bg: #f1f5f9;
   display: flex; flex-direction: column; gap: .7rem; padding: 1.15rem 1.2rem; border-radius: 14px; background: #fff;
   border: 1px solid #e3e9f3; border-top: 4px solid var(--estado); box-shadow: 0 4px 14px rgba(16, 24, 40, .05);
 }
-.h-tarjeta.abierto { --estado: var(--verde); --estado-bg: #E2F4EF; }
+/* Verde oscurecido solo para el texto del estado (contraste AA 4.5:1 sobre el fondo claro) */
+.h-tarjeta.abierto { --estado: #04744f; --estado-bg: #E2F4EF; }
 .h-tarjeta.festivo { --estado: #b45309; --estado-bg: #fff4e0; }
 .h-top { display: flex; align-items: center; gap: .7rem; }
 .h-icono { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 12px; background: var(--solitude); color: var(--cobalt); font-size: 1.2rem; flex: none; }

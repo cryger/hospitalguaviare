@@ -479,6 +479,9 @@ h1, h2, h3, .srv-titulo, .tarjeta-cuerpo h2, .tarjeta-cuerpo h3, .subpagina stro
 .filtro-grupos button.activa { background: #0943B5; border-color: #0943B5; color: #fff; font-weight: 600; }
 .filtro-grupos .conteo { background: #E5ECF8; color: #0943B5; }
 .filtro-grupos .activa .conteo { background: #fff; }
+/* Contraste AA del contador (7.1:1): azul institucional sobre fondo claro */
+.filtro-categorias .conteo { background: #E5ECF8; color: #0943B5; }
+.filtro-categorias .activa .conteo { background: #fff; }
 
 /* Ícono de la página junto al título (fuente GOV.CO o emoji) */
 .h1-icono { margin-right: .45rem; vertical-align: -.08em; color: #3366CC; font-size: .9em; }
