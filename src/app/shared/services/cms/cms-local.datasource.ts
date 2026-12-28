@@ -101,6 +101,7 @@ export class CmsLocalDataSource extends CmsDataSource {
       .then(() => this.imagenesServiciosV2Dic2026())
       .then(() => this.imagenesServiciosV3Dic2026())
       .then(() => this.imagenesPaginasDic2026())
+      .then(() => this.portadaMisionV2())
       .finally(() => this.guardarLotePorPartes());
   }
 
@@ -982,9 +983,19 @@ export class CmsLocalDataSource extends CmsDataSource {
       if (e && e.imagenDestacadaId !== m.id) { e.imagenDestacadaId = m.id; e.actualizadoEn = t; cambioE = true; }
     };
     asignar('alianza-de-usuarios', '/assets/img/paginas/alianza-de-usuarios.jpg', 'Alianza de usuarios', 'Jornada de la Alianza de usuarios con familias de la comunidad en la E.S.E. Hospital San José del Guaviare.');
-    asignar('mision-vision-funciones-y-deberes', '/assets/img/paginas/mision-vision.jpg', 'Misión y visión', 'Equipo humano de la E.S.E. Hospital San José del Guaviare.');
+    asignar('mision-vision-funciones-y-deberes', '/assets/img/paginas/mision-vision-v2.jpg', 'Misión y visión', 'Equipo humano de la E.S.E. Hospital San José del Guaviare.');
     if (cambioM) this.escribir('multimedia', media);
     if (cambioE) this.escribir('entradas', entradas);
+    this.almacen.setItem(clave, '1');
+  }
+
+  /** Actualiza la portada de Misión y visión a la versión recortada (una vez por navegador). */
+  private portadaMisionV2(): void {
+    const clave = this.prefijo + 'portada-mision-v2';
+    if (this.almacen.getItem(clave) === '1') return;
+    const media = this.leer<CmsMultimedia>('multimedia');
+    const m = media.find((x) => x.url === '/assets/img/paginas/mision-vision.jpg');
+    if (m) { m.url = '/assets/img/paginas/mision-vision-v2.jpg'; m.nombre = 'mision-vision-v2.jpg'; this.escribir('multimedia', media); }
     this.almacen.setItem(clave, '1');
   }
 
