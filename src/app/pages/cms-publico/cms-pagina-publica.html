@@ -84,19 +84,27 @@
   @let p = pagina()!;
   <!-- El esquema de publicación dibuja su propio encabezado destacado -->
   @if (p.plantilla !== 'esquema') {
-  <header class="pagina-head">
-    @if (padre(); as pa) {
-      <a class="antetitulo" [routerLink]="cms.rutaPagina(pa.id)">{{ pa.titulo }}</a>
+    @if (p.imagenHero) {
+      <!-- Encabezado con título y descripción sobre la imagen (estilo portada) -->
+      <header class="pagina-hero con-titulo">
+        <img [appImagen]="p.imagenHero" [anchoMaximo]="1600" sizes="(max-width: 980px) 100vw, 980px" alt="" loading="eager" />
+        <div class="pagina-hero-texto">
+          @if (padre(); as pa) {
+            <a class="antetitulo" [routerLink]="cms.rutaPagina(pa.id)">{{ pa.titulo }}</a>
+          }
+          <h1>@if (p.icono) { <app-icono-cms class="h1-icono" [valor]="p.icono" /> }{{ p.titulo }}</h1>
+          @if (p.descripcion) { <p class="lead">{{ p.descripcion }}</p> }
+        </div>
+      </header>
+    } @else {
+      <header class="pagina-head">
+        @if (padre(); as pa) {
+          <a class="antetitulo" [routerLink]="cms.rutaPagina(pa.id)">{{ pa.titulo }}</a>
+        }
+        <h1>@if (p.icono) { <app-icono-cms class="h1-icono" [valor]="p.icono" /> }{{ p.titulo }}</h1>
+        @if (p.descripcion) { <p class="lead">{{ p.descripcion }}</p> }
+      </header>
     }
-    <h1>@if (p.icono) { <app-icono-cms class="h1-icono" [valor]="p.icono" /> }{{ p.titulo }}</h1>
-    @if (p.descripcion) { <p class="lead">{{ p.descripcion }}</p> }
-  </header>
-  }
-
-  @if (p.imagenHero) {
-    <figure class="pagina-hero">
-      <img [appImagen]="p.imagenHero" [anchoMaximo]="1600" sizes="(max-width: 980px) 100vw, 980px" alt="" loading="eager" />
-    </figure>
   }
 
   @if (p.imagenesSlide?.length) {

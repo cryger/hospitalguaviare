@@ -41,6 +41,26 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
   content: ''; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(180deg, rgba(0, 0, 0, 0) 35%, rgba(4, 24, 66, .82) 100%);
 }
+/* Encabezado con el título y la descripción sobre la imagen (estilo portada) */
+.pagina-hero.con-titulo { display: block; }
+.pagina-hero-texto {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
+  padding: 1.75rem 2rem; color: #fff;
+}
+.pagina-hero-texto .antetitulo { color: rgba(255, 255, 255, .9); text-shadow: 0 1px 6px rgba(0, 0, 0, .4); }
+.pagina-hero-texto h1 {
+  color: #fff; margin: .3rem 0 .4rem; display: flex; align-items: center; gap: .5rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .4);
+}
+.pagina-hero-texto .h1-icono { color: #fff; }
+.pagina-hero-texto .lead {
+  color: #fff; margin: 0; max-width: 70ch; font-size: 1.1rem; line-height: 1.5;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, .45);
+}
+@media (max-width: 600px) {
+  .pagina-hero-texto { padding: 1rem 1.1rem; }
+  .pagina-hero-texto .lead { font-size: 1rem; }
+}
 .bloque { margin-top: 2.25rem; }
 .h-seccion { font-size: 1.3rem; color: var(--azul); margin: 0 0 1rem; padding-bottom: .4rem; border-bottom: 2px solid #e5eefc; }
 .centro { text-align: center; margin-top: 1.5rem; }
