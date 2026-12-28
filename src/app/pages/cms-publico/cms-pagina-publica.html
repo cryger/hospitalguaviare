@@ -96,6 +96,15 @@
           @if (p.descripcion) { <p class="lead">{{ p.descripcion }}</p> }
         </div>
       </header>
+    } @else if (p.imagenesSlide?.length) {
+      <!-- Encabezado con título y descripción sobre el slide (estilo portada) -->
+      <app-pagina-slide
+        [imagenes]="p.imagenesSlide!"
+        [titulo]="p.titulo"
+        [descripcion]="p.descripcion || ''"
+        [icono]="p.icono || ''"
+        [antetitulo]="padre()?.titulo || ''"
+        [antetituloLink]="padre() ? cms.rutaPagina(padre()!.id) : null" />
     } @else {
       <header class="pagina-head">
         @if (padre(); as pa) {
@@ -105,10 +114,6 @@
         @if (p.descripcion) { <p class="lead">{{ p.descripcion }}</p> }
       </header>
     }
-  }
-
-  @if (p.imagenesSlide?.length) {
-    <app-pagina-slide [imagenes]="p.imagenesSlide!" />
   }
 
   <!-- El contenido espera a las entradas; encabezado y subpáginas ya se ven -->

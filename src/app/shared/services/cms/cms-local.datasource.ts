@@ -108,6 +108,7 @@ export class CmsLocalDataSource extends CmsDataSource {
       .then(() => this.heroTalentoHumano())
       .then(() => this.slideSedesHorarios())
       .then(() => this.heroEticaTransparencia())
+      .then(() => this.heroMisionVision())
       .finally(() => this.guardarLotePorPartes());
   }
 
@@ -1087,6 +1088,17 @@ export class CmsLocalDataSource extends CmsDataSource {
     const url = '/assets/img/paginas/etica-y-transparencia-v3.jpg';
     const paginas = this.leer<CmsPagina>('paginas');
     const p = paginas.find((x) => x.slug === 'etica-y-transparencia');
+    if (p && p.imagenHero !== url) { p.imagenHero = url; p.actualizadoEn = this.ahora(); this.escribir('paginas', paginas); }
+    this.almacen.setItem(clave, '1');
+  }
+
+  /** Hero de la página Misión y visión (plataforma estratégica): usa la portada del equipo (una vez por navegador). */
+  private heroMisionVision(): void {
+    const clave = this.prefijo + 'hero-mision-vision';
+    if (this.almacen.getItem(clave) === '1') return;
+    const url = '/assets/img/paginas/mision-vision-v4.jpg';
+    const paginas = this.leer<CmsPagina>('paginas');
+    const p = paginas.find((x) => x.slug === 'mision-vision-funciones-y-deberes');
     if (p && p.imagenHero !== url) { p.imagenHero = url; p.actualizadoEn = this.ahora(); this.escribir('paginas', paginas); }
     this.almacen.setItem(clave, '1');
   }

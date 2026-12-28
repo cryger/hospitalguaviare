@@ -57,3 +57,30 @@
 @media (max-width: 600px) {
   .slide-nav { width: 2.1rem; height: 2.1rem; font-size: 1.3rem; }
 }
+
+/* Overlay de título y descripción sobre el slide (igual que el hero con degradado) */
+.slide.con-texto::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 35%, rgba(4, 24, 66, .82) 100%);
+}
+.slide.con-texto .slide-nav { z-index: 3; }
+.slide.con-texto .slide-puntos { top: .8rem; bottom: auto; z-index: 3; }
+.slide-texto {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+  padding: 1.75rem 2rem; color: #fff;
+}
+.slide-texto .antetitulo { color: rgba(255, 255, 255, .9); text-shadow: 0 1px 6px rgba(0, 0, 0, .4); }
+.slide-texto h1 {
+  color: #fff; margin: .3rem 0 .4rem; display: flex; align-items: center; gap: .5rem;
+  font-size: 2rem; line-height: 1.2; text-shadow: 0 2px 10px rgba(0, 0, 0, .4);
+}
+.slide-texto .h1-icono { color: #fff; }
+.slide-texto .lead {
+  color: #fff; margin: 0; max-width: 70ch; font-size: 1.1rem; line-height: 1.5;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, .45);
+}
+@media (max-width: 600px) {
+  .slide-texto { padding: 1rem 1.1rem; }
+  .slide-texto h1 { font-size: 1.5rem; }
+  .slide-texto .lead { font-size: 1rem; }
+}

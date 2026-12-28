@@ -1,18 +1,23 @@
 import { Component, OnDestroy, input, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { ImagenOptimizada } from '../../shared/directives/imagen-optimizada.directive';
+import { IconoCms } from '../../shared/components/icono-cms/icono-cms';
 
 /**
  * Carrusel sencillo de imágenes de portada para una página (plantilla con slide).
  * Avanza solo cada 6 s y permite navegar con flechas y puntos. Las imágenes se
  * muestran completas (sin recorte por CSS); se espera que vengan ya recortadas
  * a una misma relación de aspecto para que no haya saltos de alto.
+ *
+ * Si se le pasa `titulo`, muestra el título y la descripción sobre las imágenes
+ * con un degradado (igual que el hero de otras páginas).
  */
 @Component({
   selector: 'app-pagina-slide',
-  imports: [ImagenOptimizada],
+  imports: [RouterLink, ImagenOptimizada, IconoCms],
   template: `
     @if (imagenes().length) {
-      <section class="slide" aria-roledescription="carrusel" aria-label="Imágenes de la sección">
+      <section class="slide" [class.con-texto]="!!titulo()" aria-roledescription="carrusel" aria-label="Imágenes de la sección">
         <div class="slide-pista" [style.transform]="'translateX(-' + indice() * 100 + '%)'">
           @for (src of imagenes(); track src; let i = $index) {
             <figure class="slide-item">
@@ -31,6 +36,15 @@ import { ImagenOptimizada } from '../../shared/directives/imagen-optimizada.dire
             }
           </div>
         }
+        @if (titulo()) {
+          <div class="slide-texto">
+            @if (antetitulo()) {
+              <a class="antetitulo" [routerLink]="antetituloLink()">{{ antetitulo() }}</a>
+            }
+            <h1>@if (icono()) { <app-icono-cms class="h1-icono" [valor]="icono()!" /> }{{ titulo() }}</h1>
+            @if (descripcion()) { <p class="lead">{{ descripcion() }}</p> }
+          </div>
+        }
       </section>
     }
   `,
@@ -38,6 +52,13 @@ import { ImagenOptimizada } from '../../shared/directives/imagen-optimizada.dire
 })
 export class PaginaSlide implements OnDestroy {
   readonly imagenes = input.required<string[]>();
+  /** Opcionales: título, descripción y antetítulo para mostrar sobre el slide. */
+  readonly titulo = input<string>('');
+  readonly descripcion = input<string>('');
+  readonly antetitulo = input<string>('');
+  readonly antetituloLink = input<unknown>(null);
+  readonly icono = input<string>('');
+
   readonly indice = signal(0);
 
   private readonly timer = setInterval(() => {

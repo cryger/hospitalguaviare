@@ -148,6 +148,3 @@
   .v-tarjeta, .v-tarjeta:hover { transition: none; transform: none; }
 }
 
-/* Imagen de portada de la página (misión y visión) */
-.pe-hero { margin: 0 0 1.75rem; border-radius: 1rem; overflow: hidden; box-shadow: 0 2px 12px rgba(16, 42, 86, .12); }
-.pe-hero img { display: block; width: 100%; height: auto; }
