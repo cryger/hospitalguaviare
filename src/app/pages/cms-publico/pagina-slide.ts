@@ -56,7 +56,7 @@ export class PaginaSlide implements OnDestroy {
   readonly titulo = input<string>('');
   readonly descripcion = input<string>('');
   readonly antetitulo = input<string>('');
-  readonly antetituloLink = input<unknown>(null);
+  readonly antetituloLink = input<string | null>(null);
   readonly icono = input<string>('');
 
   readonly indice = signal(0);
