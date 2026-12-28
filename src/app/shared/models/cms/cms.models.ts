@@ -35,8 +35,6 @@ export interface CmsPagina {
   imagenHero?: string;
   /** Imágenes para un carrusel/slide de portada opcional, bajo el encabezado de la página. */
   imagenesSlide?: string[];
-  /** La imagen de portada es vertical: se muestra completa y en tamaño moderado, no como banner. */
-  imagenHeroVertical?: boolean;
   migradoDe?: string;
   creadoEn: string;
   actualizadoEn: string;

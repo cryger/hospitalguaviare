@@ -1082,12 +1082,12 @@ export class CmsLocalDataSource extends CmsDataSource {
 
   /** Hero de la página Ética y transparencia: enfermera con recién nacido (una vez por navegador). */
   private heroEticaTransparencia(): void {
-    const clave = this.prefijo + 'hero-etica-transparencia-v2';
+    const clave = this.prefijo + 'hero-etica-transparencia-v3';
     if (this.almacen.getItem(clave) === '1') return;
-    const url = '/assets/img/paginas/etica-y-transparencia-v2.jpg';
+    const url = '/assets/img/paginas/etica-y-transparencia-v3.jpg';
     const paginas = this.leer<CmsPagina>('paginas');
     const p = paginas.find((x) => x.slug === 'etica-y-transparencia');
-    if (p && (p.imagenHero !== url || p.imagenHeroVertical !== true)) { p.imagenHero = url; p.imagenHeroVertical = true; p.actualizadoEn = this.ahora(); this.escribir('paginas', paginas); }
+    if (p && p.imagenHero !== url) { p.imagenHero = url; p.actualizadoEn = this.ahora(); this.escribir('paginas', paginas); }
     this.almacen.setItem(clave, '1');
   }
 
