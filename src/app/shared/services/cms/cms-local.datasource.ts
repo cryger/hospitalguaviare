@@ -109,6 +109,7 @@ export class CmsLocalDataSource extends CmsDataSource {
       .then(() => this.slideSedesHorarios())
       .then(() => this.heroEticaTransparencia())
       .then(() => this.heroMisionVision())
+      .then(() => this.heroInformacionEntidad())
       .finally(() => this.guardarLotePorPartes());
   }
 
@@ -1099,6 +1100,17 @@ export class CmsLocalDataSource extends CmsDataSource {
     const url = '/assets/img/paginas/mision-vision-v4.jpg';
     const paginas = this.leer<CmsPagina>('paginas');
     const p = paginas.find((x) => x.slug === 'mision-vision-funciones-y-deberes');
+    if (p && p.imagenHero !== url) { p.imagenHero = url; p.actualizadoEn = this.ahora(); this.escribir('paginas', paginas); }
+    this.almacen.setItem(clave, '1');
+  }
+
+  /** Hero de la página Información de la entidad: equipo del hospital con la ambulancia (una vez por navegador). */
+  private heroInformacionEntidad(): void {
+    const clave = this.prefijo + 'hero-informacion-entidad';
+    if (this.almacen.getItem(clave) === '1') return;
+    const url = '/assets/img/paginas/informacion-de-la-entidad.jpg';
+    const paginas = this.leer<CmsPagina>('paginas');
+    const p = paginas.find((x) => x.slug === 'informacion-de-la-entidad');
     if (p && p.imagenHero !== url) { p.imagenHero = url; p.actualizadoEn = this.ahora(); this.escribir('paginas', paginas); }
     this.almacen.setItem(clave, '1');
   }
