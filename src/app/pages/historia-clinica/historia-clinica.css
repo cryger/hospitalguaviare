@@ -28,3 +28,25 @@
 .hc-consulta { grid-template-columns: 1fr 1fr 1fr auto; }
 @media (max-width: 760px) { .hc-consulta { grid-template-columns: 1fr; } }
 .alerta-govco, .hc-requisitos { overflow-wrap: anywhere; }
+
+/* Hero de la página: imagen con el título y la descripción encima (estilo portada) */
+.hc-hero {
+  position: relative; border-radius: 1rem; overflow: hidden;
+  margin: 0 0 1.75rem; box-shadow: 0 2px 12px rgba(16, 42, 86, .12);
+}
+.hc-hero img { display: block; width: 100%; height: auto; }
+.hc-hero::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 35%, rgba(4, 24, 66, .82) 100%);
+}
+.hc-hero-texto {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
+  padding: 1.75rem 2rem; color: #fff;
+}
+.hc-hero-texto h1 { color: #fff; margin: 0 0 .4rem; font-size: 2rem; line-height: 1.2; text-shadow: 0 2px 10px rgba(0, 0, 0, .4); }
+.hc-hero-texto .lead { color: #fff; margin: 0; max-width: 70ch; font-size: 1.1rem; line-height: 1.5; text-shadow: 0 1px 6px rgba(0, 0, 0, .45); }
+@media (max-width: 600px) {
+  .hc-hero-texto { padding: 1rem 1.1rem; }
+  .hc-hero-texto h1 { font-size: 1.4rem; }
+  .hc-hero-texto .lead { font-size: 1rem; }
+}

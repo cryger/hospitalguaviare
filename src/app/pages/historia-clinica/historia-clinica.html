@@ -1,8 +1,11 @@
 <section class="tramite">
-  <header class="tramite-head">
-    <h1>Solicitud de copia de historia clínica</h1>
-    <p class="lead">Solicite en línea la copia de su historia clínica, sin desplazarse ni enviar formatos por correo. Recibirá un número de
-      radicado y un código para consultar el estado y descargar la copia. Respuesta en máximo {{ plazo }} días hábiles.</p>
+  <header class="hc-hero">
+    <img [appImagen]="'/assets/img/paginas/historia-clinica.jpg'" [anchoMaximo]="1920" sizes="100vw" alt="" fetchpriority="high" />
+    <div class="hc-hero-texto">
+      <h1>Solicitud de copia de historia clínica</h1>
+      <p class="lead">Solicite en línea la copia de su historia clínica, sin desplazarse ni enviar formatos por correo. Recibirá un número de
+        radicado y un código para consultar el estado y descargar la copia. Respuesta en máximo {{ plazo }} días hábiles.</p>
+    </div>
   </header>
 
   <div class="tabs-govco" role="tablist" aria-label="Opciones de copia de historia clínica">

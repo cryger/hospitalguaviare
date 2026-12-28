@@ -110,6 +110,7 @@ export class CmsLocalDataSource extends CmsDataSource {
       .then(() => this.heroEticaTransparencia())
       .then(() => this.heroMisionVision())
       .then(() => this.heroInformacionEntidad())
+      .then(() => this.heroPerfilEpidemiologico())
       .finally(() => this.guardarLotePorPartes());
   }
 
@@ -1111,6 +1112,17 @@ export class CmsLocalDataSource extends CmsDataSource {
     const url = '/assets/img/paginas/informacion-de-la-entidad.jpg';
     const paginas = this.leer<CmsPagina>('paginas');
     const p = paginas.find((x) => x.slug === 'informacion-de-la-entidad');
+    if (p && p.imagenHero !== url) { p.imagenHero = url; p.actualizadoEn = this.ahora(); this.escribir('paginas', paginas); }
+    this.almacen.setItem(clave, '1');
+  }
+
+  /** Hero de la página Perfil epidemiológico: profesional de laboratorio (una vez por navegador). */
+  private heroPerfilEpidemiologico(): void {
+    const clave = this.prefijo + 'hero-perfil-epidemiologico';
+    if (this.almacen.getItem(clave) === '1') return;
+    const url = '/assets/img/paginas/perfil-epidemiologico.jpg';
+    const paginas = this.leer<CmsPagina>('paginas');
+    const p = paginas.find((x) => x.slug === 'perfil-epidemiologico');
     if (p && p.imagenHero !== url) { p.imagenHero = url; p.actualizadoEn = this.ahora(); this.escribir('paginas', paginas); }
     this.almacen.setItem(clave, '1');
   }

@@ -2,6 +2,7 @@ import { Component, ElementRef, computed, inject, signal, viewChild } from '@ang
 import { DatePipe } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ImagenOptimizada } from '../../shared/directives/imagen-optimizada.directive';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { HistoriaClinicaService, mensajeError } from '../../shared/services/solicitudes/solicitudes.service';
 import {
@@ -33,7 +34,7 @@ const hoy = () => new Date(Date.now() - 5 * 3600 * 1000).toISOString().slice(0, 
  */
 @Component({
   selector: 'app-historia-clinica',
-  imports: [ReactiveFormsModule, DatePipe, RouterLink],
+  imports: [ReactiveFormsModule, DatePipe, RouterLink, ImagenOptimizada],
   templateUrl: './historia-clinica.html',
   styleUrls: ['../../shared/styles/formulario-govco.css', './historia-clinica.css'],
 })
