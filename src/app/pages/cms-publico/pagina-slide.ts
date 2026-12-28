@@ -28,12 +28,14 @@ import { IconoCms } from '../../shared/components/icono-cms/icono-cms';
           }
         </div>
         @if (imagenes().length > 1) {
+          <button type="button" class="slide-play" (click)="reproduciendo.set(!reproduciendo())"
+                  [attr.aria-label]="reproduciendo() ? 'Pausar las imágenes' : 'Reproducir las imágenes'">{{ reproduciendo() ? '❚❚' : '►' }}</button>
           <button type="button" class="slide-nav prev" (click)="ir(-1)" aria-label="Imagen anterior">‹</button>
           <button type="button" class="slide-nav next" (click)="ir(1)" aria-label="Imagen siguiente">›</button>
-          <div class="slide-puntos" role="tablist">
+          <div class="slide-puntos">
             @for (src of imagenes(); track $index; let i = $index) {
               <button type="button" [class.activo]="i === (indice() % imagenes().length)" (click)="indice.set(i)"
-                      [attr.aria-label]="'Ir a la imagen ' + (i + 1)" [attr.aria-selected]="i === (indice() % imagenes().length)"></button>
+                      [attr.aria-label]="'Ir a la imagen ' + (i + 1)" [attr.aria-current]="i === (indice() % imagenes().length) ? 'true' : null"></button>
             }
           </div>
         }
@@ -64,6 +66,8 @@ export class PaginaSlide implements OnDestroy {
   readonly indice = signal(0);
   /** Permite desactivar la transición para el salto invisible del loop. */
   readonly transicion = signal(true);
+  /** Reproducción automática (control de pausa, WCAG 2.2.2). */
+  readonly reproduciendo = signal(true);
 
   /** Imágenes con la primera clonada al final para el loop continuo. */
   readonly imagenesLoop = computed(() => {
@@ -71,7 +75,7 @@ export class PaginaSlide implements OnDestroy {
     return a.length > 1 ? [...a, a[0]] : a;
   });
 
-  private readonly timer = setInterval(() => this.ir(1), 6000);
+  private readonly timer = setInterval(() => { if (this.reproduciendo()) this.ir(1); }, 6000);
   private reinicio: ReturnType<typeof setTimeout> | null = null;
 
   /** Avanza (dir=1) o retrocede (dir=-1) de forma continua, sin "devolverse". */
