@@ -2,7 +2,6 @@ import { Component, ElementRef, computed, inject, signal, viewChild } from '@ang
 import { DatePipe } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { ImagenOptimizada } from '../../shared/directives/imagen-optimizada.directive';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { PqrsfdService, mensajeError } from '../../shared/services/solicitudes/solicitudes.service';
 import {
@@ -26,7 +25,7 @@ const GRUPOS = [
 
 @Component({
   selector: 'app-pqrsf',
-  imports: [ReactiveFormsModule, DatePipe, RouterLink, ImagenOptimizada],
+  imports: [ReactiveFormsModule, DatePipe, RouterLink],
   templateUrl: './pqrsf.html',
   styleUrls: ['../../shared/styles/formulario-govco.css', './pqrsf.css'],
 })
