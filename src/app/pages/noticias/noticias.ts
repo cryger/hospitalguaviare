@@ -1,4 +1,4 @@
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { CmsService } from '../../shared/services/cms/cms.service';
@@ -16,8 +16,9 @@ interface NoticiaTarjeta {
 }
 
 /**
- * Noticias del inicio: entradas publicadas de tipo "noticia" del CMS
- * (se cargan en Admin › Contenido › Entradas).
+ * Teaser de noticias del inicio: muestra las 3 noticias más recientes del CMS
+ * (entradas publicadas de tipo "noticia"). El listado completo, con buscador,
+ * filtros y paginación, vive en la página /noticias.
  */
 @Component({
   selector: 'app-noticias',
@@ -29,10 +30,8 @@ interface NoticiaTarjeta {
 export class NoticiasPublicComponent implements OnInit {
   private cms = inject(CmsService);
 
-  readonly orden = signal<'recientes' | 'antiguas'>('recientes');
-  readonly fechaFiltro = signal<string | null>(null);
-  readonly paginaActual = signal(1);
-  readonly itemsPorPagina = 4;
+  /** Cuántas noticias se muestran en el inicio. */
+  readonly cantidad = 3;
 
   private readonly noticias = computed<NoticiaTarjeta[]>(() => {
     const multimedia = this.cms.multimediaPorId();
@@ -58,52 +57,15 @@ export class NoticiasPublicComponent implements OnInit {
       });
   });
 
-  readonly noticiasFiltradas = computed(() => {
-    const f = this.fechaFiltro();
-    const lista = this.noticias().filter((n) => !f || this.fechaLocal(n.fecha) === f);
-    return lista.sort((a, b) =>
-      this.orden() === 'recientes' ? b.fecha.getTime() - a.fecha.getTime() : a.fecha.getTime() - b.fecha.getTime(),
-    );
-  });
+  /** Total de noticias publicadas (para el enlace "Ver todas"). */
+  readonly total = computed(() => this.noticias().length);
 
-  readonly totalPaginas = computed(() => Math.ceil(this.noticiasFiltradas().length / this.itemsPorPagina));
-  /** Paginación compacta: 1 … 4 5 6 … 37 */
-  readonly paginas = computed<(number | null)[]>(() => {
-    const total = this.totalPaginas();
-    const actual = this.paginaActual();
-    const visibles = new Set([1, total, actual - 1, actual, actual + 1].filter((p) => p >= 1 && p <= total));
-    const orden = [...visibles].sort((a, b) => a - b);
-    const salida: (number | null)[] = [];
-    orden.forEach((p, i) => {
-      if (i > 0 && p - orden[i - 1] > 1) salida.push(null); // null = "…"
-      salida.push(p);
-    });
-    return salida;
-  });
-  readonly noticiasPaginadas = computed(() => {
-    const inicio = (this.paginaActual() - 1) * this.itemsPorPagina;
-    return this.noticiasFiltradas().slice(inicio, inicio + this.itemsPorPagina);
-  });
+  /** Las más recientes para el inicio. */
+  readonly recientes = computed(() =>
+    [...this.noticias()].sort((a, b) => b.fecha.getTime() - a.fecha.getTime()).slice(0, this.cantidad),
+  );
 
   ngOnInit(): void {
     this.cms.cargar();
-  }
-
-  cambiarOrden(v: string): void {
-    this.orden.set(v === 'antiguas' ? 'antiguas' : 'recientes');
-    this.paginaActual.set(1);
-  }
-
-  cambiarFecha(v: string): void {
-    this.fechaFiltro.set(v || null);
-    this.paginaActual.set(1);
-  }
-
-  irPagina(p: number): void {
-    if (p >= 1 && p <= this.totalPaginas()) this.paginaActual.set(p);
-  }
-
-  private fechaLocal(d: Date): string {
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   }
 }

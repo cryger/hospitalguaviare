@@ -1,245 +1,79 @@
-.govco-noticias {
-  width: 100%;
+/* Teaser de noticias del inicio — alineado a BDC GOV.CO v5 */
+.govco-noticias { width: 100%; }
 
+/* ================= ENCABEZADO ================= */
+.noticias-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
+  flex-wrap: wrap; margin-bottom: 1.1rem;
 }
-
-/* ================= HEADER ================= */
-
-.govco-noticias-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1.5rem;
-  flex-wrap: wrap;
-  gap: 1rem;
+.noticias-head h2 {
+  margin: 0; color: #0943B5; font-size: 1.5rem; font-weight: 700; line-height: 1.2;
 }
-
-.govco-noticias-header label {
-  font-weight: 600;
-  margin-right: 0.5rem;
+.noticias-vertodas {
+  color: #0943B5; font-weight: 600; text-decoration: none; font-size: .95rem; white-space: nowrap;
 }
-
-.govco-noticias-header select,
-.govco-noticias-header input {
-  padding: 0.4rem 0.6rem;
-  border: 1px solid #BFBFBF;
-  border-radius: 4px;
-}
+.noticias-vertodas:hover { text-decoration: underline; }
+.noticias-vertodas:focus-visible { outline: .19rem solid #000; outline-offset: .19rem; border-radius: 4px; }
 
 /* ================= GRID ================= */
-
 .govco-noticias-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem;
-  padding: 1rem 0;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem;
 }
 
-/* ================= CARD ================= */
-
-.noticia-card {
-  border: 1px solid #E0E0E0;
-  border-radius: 6px;
-  border: 1px solid #e5e7eb;
-  background-color: #FFFFFF;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  transition: box-shadow 0.2s ease;
+/* ================= TARJETA ================= */
+.noticia-card { display: flex; }
+.noticia-enlace {
+  display: flex; flex-direction: column; width: 100%;
+  background: #fff; border: 1px solid #E5ECF8; border-radius: 10px; overflow: hidden;
+  text-decoration: none; color: inherit;
+  transition: box-shadow .15s ease, border-color .15s ease;
 }
+.noticia-enlace:hover { box-shadow: 0 4px 14px rgba(9, 67, 181, .10); border-color: #B5C7E9; }
+.noticia-enlace:focus-visible { outline: .19rem solid #000; outline-offset: .19rem; }
 
-.noticia-card:hover{
-  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+/* Miniatura uniforme (16:9): aunque la fuente sea un PDF escaneado, no satura */
+.noticia-imagen { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #E5ECF8; }
+.noticia-imagen img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+
+.noticia-contenido { display: flex; flex-direction: column; gap: .4rem; padding: .9rem 1.05rem 1rem; min-width: 0; }
+
+.noticia-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .7rem; font-size: .8rem; }
+.noticia-meta time {
+  display: inline-flex; align-items: center; gap: .35rem; font-weight: 600; color: #0943B5;
 }
-
-.noticia-imagen {
-  width: 100%;
-  height: 160px; /* 🔴 CLAVE */
-  overflow: hidden;
-  background: #f3f4f6;
-}
-
-.noticia-imagen img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.noticia-contenido {
-  padding: 1rem;
-}
-
+.noticia-meta time::before { content: ''; width: .5rem; height: .5rem; border-radius: 50%; background: #0943B5; }
 .categoria {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #3366CC;
-  display: block;
-  margin-bottom: 0.25rem;
+  font-size: .72rem; font-weight: 700; color: #0943B5; background: #E5ECF8;
+  padding: .12rem .55rem; border-radius: 999px; line-height: 1.4;
 }
 
-.fecha {
-  font-size: 0.75rem;
-  color: #6B6B6B;
-  margin-bottom: 0.5rem;
-}
-
+/* Título: máximo 2 líneas para que las tarjetas queden parejas y limpias */
 .noticia-contenido h3 {
-  font-size: 1rem;
-  margin-bottom: 0.5rem;
+  margin: .05rem 0 0; font-size: 1.05rem; font-weight: 700; line-height: 1.35; color: #0943B5;
+  display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
-
+/* Resumen: máximo 2 líneas */
 .resumen {
-  font-size: 0.9rem;
-  margin-bottom: 1rem;
-  color: #4B4B4B;
+  font-size: .9rem; line-height: 1.5; color: #4C4C4C;
+  display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
+.leer { margin-top: auto; padding-top: .25rem; color: #0943B5; font-weight: 600; font-size: .88rem; }
+.noticia-enlace:hover .leer { text-decoration: underline; }
 
-.btn-govco {
-  background-color: #3366CC;
-  color: #FFFFFF;
-  border: none;
-  padding: 0.4rem 1rem;
-  border-radius: 20px;
-  font-size: 0.85rem;
-  cursor: pointer;
-}
-
-/*==========================================
-    Noticia contenido - Estilos
-    ===================================*/
-
-  .noticia-body {
-  padding: 0.75rem 0.85rem 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
-.noticia-categoria {
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  color: #004884;
-  font-weight: 600;
-}
-
-.noticia-titulo {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #111827;
-  line-height: 1.25;
-  margin: 0;
-}
-
-.noticia-resumen {
-  font-size: 0.85rem;
-  color: #374151;
-  line-height: 1.4;
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-line-clamp: 3; /* 🔴 máximo 3 líneas */
-  -webkit-box-orient: vertical;
-}
-
-.noticia-fecha {
-  margin-top: auto;
-  font-size: 0.75rem;
-  color: #6b7280;
-}
-
-/*===============================
-  PAGINACION ESTILOS
-===============================*/
-.gov-pagination {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0.35rem;
-  margin: 2rem 0 1rem;
-  flex-wrap: wrap;
-}
-
-/* Botones anterior / siguiente */
-.gov-page-btn {
-  background: #e5e7eb;
-  border: 1px solid #d1d5db;
-  color: #111827;
-  padding: 0.35rem 0.75rem;
-  font-size: 0.85rem;
-  border-radius: 4px;
-  cursor: pointer;
-  align-items: center;
-}
-
-.gov-page-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-/* Números */
-.gov-page-number {
-  background: #ffffff;
-  border: 1px solid #d1d5db;
-  color: #004884;
-  min-width: 34px;
-  height: 34px;
-  font-size: 0.85rem;
-  font-weight: 500;
-  border-radius: 4px;
-  cursor: pointer;
-  align-items: center;
-}
-
-/* Activo */
-.gov-page-number.active {
-  background: #004884;
-  color: #ffffff;
-  border-color: #004884;
-}
-
-/* Hover */
-.gov-page-number:hover:not(.active),
-.gov-page-btn:hover:not(:disabled) {
-  background: #f3f4f6;
-}
-
+.sin-noticias { grid-column: 1 / -1; color: #4C4C4C; text-align: center; padding: 2rem 0; }
 
 /* ================= RESPONSIVE ================= */
-
-@media (max-width: 991px) {
-  .govco-noticias-grid {
-    grid-template-columns: 1fr;
-  }
+@media (max-width: 992px) {
+  .govco-noticias-grid { grid-template-columns: repeat(2, 1fr); }
 }
-
-@media (max-width: 1200px) {
-  .noticias-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media (max-width: 900px) {
-  .noticias-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
 @media (max-width: 600px) {
-  .noticias-grid {
-    grid-template-columns: 1fr;
-  }
+  .govco-noticias-grid { grid-template-columns: 1fr; gap: 1rem; }
+  .noticias-head h2 { font-size: 1.3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .noticia-enlace { transition: none; }
 }
 
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
-.sin-noticias { grid-column: 1 / -1; color: #4b5563; text-align: center; padding: 2rem 0; }
-.paginacion { display: flex; justify-content: center; gap: 0.35rem; margin-top: 1.25rem; }
-a.btn-govco { display: inline-block; text-decoration: none; }
-
-/* Paginación compacta y enlace a todas las noticias */
-.paginacion { flex-wrap: wrap; }
-.paginacion .puntos { align-self: center; padding: 0 .25rem; color: #6b7280; }
-.paginacion button:disabled { opacity: .4; cursor: default; }
-.ver-todas { display: flex; justify-content: center; margin-top: 1.25rem; }
