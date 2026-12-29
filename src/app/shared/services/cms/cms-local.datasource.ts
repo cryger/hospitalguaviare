@@ -114,6 +114,7 @@ export class CmsLocalDataSource extends CmsDataSource {
       .then(() => this.publicacionesNuevasDic2026())
       .then(() => this.documentosPteeDic2026())
       .then(() => this.documentosPendientesDic2026())
+      .then(() => this.heroEstructuraOrganica())
       .finally(() => this.guardarLotePorPartes());
   }
 
@@ -1379,6 +1380,21 @@ export class CmsLocalDataSource extends CmsDataSource {
     }
     if (cambioM) this.escribir('multimedia', media);
     if (cambioE) this.escribir('entradas', entradas);
+    this.almacen.setItem(clave, '1');
+  }
+
+  /**
+   * Imagen de portada (hero) de la página "1.2 Estructura orgánica - Organigrama"
+   * con la foto del equipo directivo. Una vez por navegador. Equivale a
+   * api/migraciones/091-hero-estructura-organica.sql.
+   */
+  private heroEstructuraOrganica(): void {
+    const clave = this.prefijo + 'hero-estructura-organica';
+    if (this.almacen.getItem(clave) === '1') return;
+    const url = '/assets/img/paginas/estructura-organica.jpg';
+    const paginas = this.leer<CmsPagina>('paginas');
+    const p = paginas.find((x) => x.slug === 'estructura-organica-organigrama');
+    if (p && p.imagenHero !== url) { p.imagenHero = url; p.actualizadoEn = this.ahora(); this.escribir('paginas', paginas); }
     this.almacen.setItem(clave, '1');
   }
 
