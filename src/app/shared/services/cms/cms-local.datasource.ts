@@ -111,6 +111,7 @@ export class CmsLocalDataSource extends CmsDataSource {
       .then(() => this.heroMisionVision())
       .then(() => this.heroInformacionEntidad())
       .then(() => this.heroPerfilEpidemiologico())
+      .then(() => this.publicacionesNuevasDic2026())
       .finally(() => this.guardarLotePorPartes());
   }
 
@@ -1124,6 +1125,104 @@ export class CmsLocalDataSource extends CmsDataSource {
     const paginas = this.leer<CmsPagina>('paginas');
     const p = paginas.find((x) => x.slug === 'perfil-epidemiologico');
     if (p && p.imagenHero !== url) { p.imagenHero = url; p.actualizadoEn = this.ahora(); this.escribir('paginas', paginas); }
+    this.almacen.setItem(clave, '1');
+  }
+
+  /**
+   * Migra al portal nuevo las publicaciones del portal anterior posteriores al corte
+   * (oct–dic 2026) que aún no estaban: cada una como entrada tipo "noticia" en la página
+   * Noticias (id 80), con su imagen destacada y el PDF adjunto. Una vez por navegador.
+   * Fuente: esehospitalguaviare.gov.co/publicaciones/16 · ver api/migraciones/088.
+   */
+  private publicacionesNuevasDic2026(): void {
+    const clave = this.prefijo + 'publicaciones-nuevas-dic-2026';
+    if (this.almacen.getItem(clave) === '1') return;
+    const base = 'https://esehospitalguaviare.gov.co/resourses/archivos/';
+    const items: Array<{ titulo: string; fecha: string; categoria: string; resumen: string; img: string; imgNombre: string; pdf: string; pdfNombre: string }> = [
+      {
+        titulo: 'Comunicado No. 0176 del 4 de diciembre de 2026 e instructivo para el cumplimiento de la jornada laboral',
+        fecha: '2026-12-04', categoria: 'Comunicados',
+        resumen: 'La E.S.E. adopta el instructivo para el cumplimiento de la jornada laboral del personal, con los lineamientos y horarios de obligatorio cumplimiento.',
+        img: base + 'img/PUBLICACION_TH.png', imgNombre: 'Comunicado 0176 - jornada laboral',
+        pdf: base + 'pdf/Cumplimiento de la jornada laboral_2.pdf', pdfNombre: 'Comunicado 0176 - Instructivo para el cumplimiento de la jornada laboral.pdf',
+      },
+      {
+        titulo: 'Verificación documental de requisitos de los servidores',
+        fecha: '2026-11-30', categoria: 'Procesos y convocatorias',
+        resumen: 'Proceso de verificación documental de los requisitos de los servidores de la entidad, en cumplimiento de los principios de transparencia y mérito.',
+        img: base + 'img/publicacion.png', imgNombre: 'Verificación documental de requisitos de los servidores',
+        pdf: base + 'pdf/VERIFICACIÓN DOCUMENTAL DE REQUISITOS SERVIDORES_removed_organized.pdf', pdfNombre: 'Verificación documental de requisitos de los servidores.pdf',
+      },
+      {
+        titulo: 'Convocatoria abierta a la comunidad en general',
+        fecha: '2026-11-25', categoria: 'Procesos y convocatorias',
+        resumen: 'Convocatoria abierta a la comunidad en general para participar en el proceso dispuesto por la E.S.E. Hospital San José del Guaviare.',
+        img: base + 'img/Captura de pantalla 2026-11-25 150007.png', imgNombre: 'Convocatoria abierta a la comunidad en general',
+        pdf: base + 'pdf/Convocatoria abierta a la comunidad en general.pdf', pdfNombre: 'Convocatoria abierta a la comunidad en general.pdf',
+      },
+      {
+        titulo: 'Comunicado sobre la responsabilidad en la veracidad y autenticidad de la información de la hoja de vida',
+        fecha: '2026-11-11', categoria: 'Comunicados',
+        resumen: 'Comunicado sobre la responsabilidad del aspirante por la veracidad, exactitud y autenticidad de la información consignada en su hoja de vida y los documentos que la soportan.',
+        img: base + 'img/comunicado_autenticidad.png', imgNombre: 'Comunicado - veracidad y autenticidad de la hoja de vida',
+        pdf: base + 'pdf/comunicado.pdf', pdfNombre: 'Comunicado - veracidad y autenticidad de la hoja de vida.pdf',
+      },
+      {
+        titulo: 'Tabla de honorarios de los contratos de prestación de servicios profesionales y de apoyo a la gestión',
+        fecha: '2026-10-14', categoria: 'Institucional',
+        resumen: 'Tabla de honorarios de los contratos de prestación de servicios profesionales y de apoyo a la gestión de la E.S.E. Hospital San José del Guaviare.',
+        img: base + 'img/TABLA DE HONORARIOS.png', imgNombre: 'Tabla de honorarios de contratos de prestación de servicios',
+        pdf: base + 'pdf/TABLA DE HONORARIOS.pdf', pdfNombre: 'Tabla de honorarios de contratos de prestación de servicios.pdf',
+      },
+      {
+        titulo: 'Segundo aviso a posibles interesados',
+        fecha: '2026-10-13', categoria: 'Procesos y convocatorias',
+        resumen: 'Segundo aviso a posibles interesados dentro del proceso de contratación adelantado por la entidad.',
+        img: base + 'img/SEGUNDO AVISO CONV ESPERANZA.png', imgNombre: 'Segundo aviso a posibles interesados',
+        pdf: base + 'pdf/segundo aviso convocatoria a posibles interesados.pdf', pdfNombre: 'Segundo aviso a posibles interesados.pdf',
+      },
+    ];
+
+    const paginas = this.leer<CmsPagina>('paginas');
+    const pagNoticias = paginas.find((p) => p.slug === 'noticias');
+    if (!pagNoticias) { this.almacen.setItem(clave, '1'); return; }
+
+    const media = this.leer<CmsMultimedia>('multimedia');
+    const entradas = this.leer<CmsEntrada>('entradas');
+    const fuente = 'esehospitalguaviare.gov.co/publicaciones/16';
+    const slug = (texto: string) =>
+      texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '').slice(0, 72).replace(/-$/, '');
+    let cambioM = false, cambioE = false;
+
+    for (const it of items) {
+      const urlImg = encodeURI(it.img);
+      const urlPdf = encodeURI(it.pdf);
+      const t = new Date(it.fecha + 'T17:00:00.000Z').toISOString();
+
+      let img = media.find((m) => m.url === urlImg);
+      if (!img) {
+        img = { id: this.nuevoId(media), nombre: it.imgNombre + '.png', url: urlImg, tipo: 'imagen', mime: 'image/png', titulo: it.titulo, alt: it.titulo, migradoDe: fuente, creadoEn: t } as CmsMultimedia;
+        media.push(img); cambioM = true;
+      }
+      let pdf = media.find((m) => m.url === urlPdf);
+      if (!pdf) {
+        pdf = { id: this.nuevoId(media), nombre: it.pdfNombre, url: urlPdf, tipo: 'documento', mime: 'application/pdf', titulo: it.titulo, migradoDe: fuente, creadoEn: t } as CmsMultimedia;
+        media.push(pdf); cambioM = true;
+      }
+      const sl = slug(it.titulo) + '-' + it.fecha.replace(/-/g, '');
+      if (!entradas.some((e) => e.slug === sl)) {
+        entradas.push({
+          id: this.nuevoId(entradas), paginaId: pagNoticias.id, titulo: it.titulo, slug: sl,
+          resumen: it.resumen, contenido: '<p>' + it.resumen + '</p>', tipo: 'noticia', estado: 'publicada',
+          destacada: false, categoria: it.categoria, icono: null, autor: 'E.S.E. Hospital San José del Guaviare',
+          fechaPublicacion: t, imagenDestacadaId: img.id, multimediaIds: [img.id, pdf.id], orden: 0,
+          migradoDe: fuente, creadoEn: t, actualizadoEn: t,
+        } as CmsEntrada);
+        cambioE = true;
+      }
+    }
+    if (cambioM) this.escribir('multimedia', media);
+    if (cambioE) this.escribir('entradas', entradas);
     this.almacen.setItem(clave, '1');
   }
 
