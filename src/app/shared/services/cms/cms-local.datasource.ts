@@ -113,6 +113,7 @@ export class CmsLocalDataSource extends CmsDataSource {
       .then(() => this.heroPerfilEpidemiologico())
       .then(() => this.publicacionesNuevasDic2026())
       .then(() => this.documentosPteeDic2026())
+      .then(() => this.documentosPendientesDic2026())
       .finally(() => this.guardarLotePorPartes());
   }
 
@@ -1269,6 +1270,112 @@ export class CmsLocalDataSource extends CmsDataSource {
         fechaPublicacion: t, imagenDestacadaId: null, multimediaIds: ids, orden: 0, migradoDe: fuente, creadoEn: t, actualizadoEn: t,
       } as CmsEntrada);
       cambioE = true;
+    }
+    if (cambioM) this.escribir('multimedia', media);
+    if (cambioE) this.escribir('entradas', entradas);
+    this.almacen.setItem(clave, '1');
+  }
+
+  /**
+   * Migra documentos del portal anterior publicados tras el corte de la migración base
+   * (sep–dic 2026) que aún no estaban: políticas, presupuesto, informes de gestión y de
+   * control interno. Cada uno como entrada tipo "documento" en su página de Transparencia.
+   * Una vez por navegador. Fuente: esehospitalguaviare.gov.co · ver api/migraciones/090.
+   */
+  private documentosPendientesDic2026(): void {
+    const clave = this.prefijo + 'documentos-pendientes-dic-2026';
+    if (this.almacen.getItem(clave) === '1') return;
+    const base = 'https://esehospitalguaviare.gov.co/resourses/archivos/';
+    const carpeta = (nombre: string): string => {
+      const ext = (nombre.split('.').pop() || '').toLowerCase();
+      if (ext === 'pdf') return 'pdf/';
+      if (ext === 'xlsx' || ext === 'xls') return 'excel/';
+      if (ext === 'docx' || ext === 'doc') return 'word/';
+      if (ext === 'pptx' || ext === 'ppt') return 'powerpoint/';
+      return 'pdf/';
+    };
+    const mime = (nombre: string): string => {
+      const ext = (nombre.split('.').pop() || '').toLowerCase();
+      if (ext === 'pdf') return 'application/pdf';
+      if (ext === 'xlsx') return 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+      if (ext === 'xls') return 'application/vnd.ms-excel';
+      if (ext === 'docx') return 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+      if (ext === 'doc') return 'application/msword';
+      return 'application/octet-stream';
+    };
+    interface Doc { archivo: string; titulo: string; }
+    interface Item { paginaSlug: string; categoria: string; titulo: string; resumen: string; fecha: string; docs: Doc[]; }
+    const items: Item[] = [
+      { paginaSlug: 'politicas-lineamientos-y-manuales', categoria: 'Talento humano',
+        titulo: 'Política de Gestión Estratégica del Talento Humano (V3)',
+        resumen: 'Política de Gestión Estratégica del Talento Humano (versión 3) y su resolución de adopción No. 1244 del 23 de diciembre de 2026.',
+        fecha: '2026-12-23',
+        docs: [ { archivo: 'POLITICA DE GESTION ESTRATEGICA DEL TALENTO HUMANO V3.pdf', titulo: 'Política de Gestión Estratégica del Talento Humano V3' },
+                { archivo: 'RESOLUCIÓN No 1244 DEL 23 DE DICIEMBRE 2026.pdf', titulo: 'Resolución No. 1244 del 23 de diciembre de 2026' } ] },
+      { paginaSlug: 'informacion-publica-yo-relevante', categoria: 'Estados financieros 2026 - 2025',
+        titulo: 'Estados financieros a septiembre de 2026', resumen: 'Estados financieros de la E.S.E. Hospital San José del Guaviare con corte a septiembre de 2026.', fecha: '2026-09-30',
+        docs: [ { archivo: 'ESTADOS FINANCIEROS SEPT-2026 PARA PUBLICAR.pdf', titulo: 'Estados financieros a septiembre de 2026' } ] },
+      { paginaSlug: 'ejecucion-presupuestal', categoria: 'Ejecución de gastos',
+        titulo: 'Ejecución pasiva (gastos) julio de 2026', resumen: 'Ejecución presupuestal pasiva (gastos) de julio de 2026.', fecha: '2026-07-31',
+        docs: [ { archivo: 'EJECUCIÓN PASIVA JULIO 202620260929.pdf', titulo: 'Ejecución pasiva julio de 2026' } ] },
+      { paginaSlug: 'ejecucion-presupuestal', categoria: 'Ejecución de gastos',
+        titulo: 'Ejecución pasiva (gastos) junio de 2026', resumen: 'Ejecución presupuestal pasiva (gastos) de junio de 2026.', fecha: '2026-06-30',
+        docs: [ { archivo: 'EJECUCIÓN PASIVA JUNIO 202620260929.pdf', titulo: 'Ejecución pasiva junio de 2026' } ] },
+      { paginaSlug: 'ejecucion-presupuestal', categoria: 'Ejecución de gastos',
+        titulo: 'Ejecución pasiva (gastos) mayo de 2026', resumen: 'Ejecución presupuestal pasiva (gastos) de mayo de 2026.', fecha: '2026-05-31',
+        docs: [ { archivo: 'EJECUCIÓN PASIVA MAYO 202620260929.pdf', titulo: 'Ejecución pasiva mayo de 2026' } ] },
+      { paginaSlug: 'ejecucion-presupuestal', categoria: 'Ejecución de ingresos',
+        titulo: 'Ejecución activa (ingresos) septiembre de 2026', resumen: 'Ejecución presupuestal activa (ingresos) de septiembre de 2026.', fecha: '2026-09-30',
+        docs: [ { archivo: 'EJECUCION SEPTIEMBRE AGOSTO 2026.pdf', titulo: 'Ejecución activa septiembre de 2026' } ] },
+      { paginaSlug: 'ejecucion-presupuestal', categoria: 'Ejecución de ingresos',
+        titulo: 'Ejecución activa (ingresos) diciembre de 2025', resumen: 'Ejecución presupuestal activa (ingresos) de diciembre de 2025.', fecha: '2025-12-31',
+        docs: [ { archivo: 'EJECUCION ACTIVA DICIEMBRE 2025.pdf', titulo: 'Ejecución activa diciembre de 2025' } ] },
+      { paginaSlug: 'informes-de-gestion-evaluacion-y-auditoria', categoria: 'Informes de gestión',
+        titulo: 'Informe de gestión - tercer trimestre 2026', resumen: 'Informe de gestión institucional correspondiente al tercer trimestre de 2026.', fecha: '2026-09-30',
+        docs: [ { archivo: 'INFORME DE GESTION -TERCER TRIMESTRE 2026.pdf', titulo: 'Informe de gestión - tercer trimestre 2026' } ] },
+      { paginaSlug: 'informes-de-la-oficina-de-control-interno', categoria: 'Austeridad y eficiencia en el gasto público',
+        titulo: 'Informe de austeridad en el gasto - III trimestre 2026', resumen: 'Informe de austeridad y eficiencia en el gasto público del tercer trimestre de 2026.', fecha: '2026-09-30',
+        docs: [ { archivo: 'INF_AUSTERIDAD_EN_EL_GASTO_III_TRIMESTRE_2026.docx', titulo: 'Informe de austeridad en el gasto III trimestre 2026' } ] },
+      { paginaSlug: 'informes-de-la-oficina-de-control-interno', categoria: 'Evaluación del sistema de control interno (SCI)',
+        titulo: 'Evaluación del sistema de control interno (SCI) - II semestre 2025', resumen: 'Evaluación del sistema de control interno (SCI) del segundo semestre de 2025.', fecha: '2025-12-31',
+        docs: [ { archivo: 'EVALUACION SISTEMA  DEL CONTROL INTERNO II SEMESTRE DE 2025.xlsx', titulo: 'Evaluación del sistema de control interno II semestre 2025' } ] },
+      { paginaSlug: 'informacion-publica-yo-relevante', categoria: 'Carrera administrativa',
+        titulo: 'Certificación del Registro Público de Carrera Administrativa (RPCA)', resumen: 'Certificación relacionada con la actualización y cancelación en el Registro Público de Carrera Administrativa (RPCA).', fecha: '2026-01-01',
+        docs: [ { archivo: 'certificación relacionada con la actualización y cancelación en el Registro Público de Carrera Administrativa - RPCA.pdf', titulo: 'Certificación del Registro Público de Carrera Administrativa (RPCA)' } ] },
+    ];
+
+    const fuente = 'esehospitalguaviare.gov.co (Transparencia)';
+    const slugify = (texto: string) =>
+      texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '').slice(0, 72).replace(/-$/, '');
+    const paginas = this.leer<CmsPagina>('paginas');
+    const media = this.leer<CmsMultimedia>('multimedia');
+    const entradas = this.leer<CmsEntrada>('entradas');
+    let cambioM = false, cambioE = false;
+
+    for (const it of items) {
+      const pag = paginas.find((p) => p.slug === it.paginaSlug);
+      if (!pag) continue;
+      const t = new Date(it.fecha + 'T12:00:00.000Z').toISOString();
+      const ids: number[] = [];
+      for (const d of it.docs) {
+        const url = encodeURI(base + carpeta(d.archivo) + d.archivo);
+        let m = media.find((x) => x.url === url);
+        if (!m) {
+          m = { id: this.nuevoId(media), nombre: d.archivo, url, tipo: 'documento', mime: mime(d.archivo), titulo: d.titulo, migradoDe: fuente, creadoEn: t } as CmsMultimedia;
+          media.push(m); cambioM = true;
+        }
+        ids.push(m.id);
+      }
+      const sl = slugify(it.titulo) + '-' + it.fecha.replace(/-/g, '');
+      if (!entradas.some((e) => e.slug === sl)) {
+        entradas.push({
+          id: this.nuevoId(entradas), paginaId: pag.id, titulo: it.titulo, slug: sl, resumen: it.resumen, contenido: '',
+          tipo: 'documento', estado: 'publicada', destacada: false, categoria: it.categoria, icono: null,
+          autor: 'E.S.E. Hospital San José del Guaviare', fechaPublicacion: t, imagenDestacadaId: null,
+          multimediaIds: ids, orden: 0, migradoDe: fuente, creadoEn: t, actualizadoEn: t,
+        } as CmsEntrada);
+        cambioE = true;
+      }
     }
     if (cambioM) this.escribir('multimedia', media);
     if (cambioE) this.escribir('entradas', entradas);
