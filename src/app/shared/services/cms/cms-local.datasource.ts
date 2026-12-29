@@ -112,6 +112,7 @@ export class CmsLocalDataSource extends CmsDataSource {
       .then(() => this.heroInformacionEntidad())
       .then(() => this.heroPerfilEpidemiologico())
       .then(() => this.publicacionesNuevasDic2026())
+      .then(() => this.documentosPteeDic2026())
       .finally(() => this.guardarLotePorPartes());
   }
 
@@ -1220,6 +1221,54 @@ export class CmsLocalDataSource extends CmsDataSource {
         } as CmsEntrada);
         cambioE = true;
       }
+    }
+    if (cambioM) this.escribir('multimedia', media);
+    if (cambioE) this.escribir('entradas', entradas);
+    this.almacen.setItem(clave, '1');
+  }
+
+  /**
+   * Agrega a la página Ética y transparencia los documentos del Programa de
+   * Transparencia y Ética Empresarial (PTEE) del portal anterior. Una vez por navegador.
+   * Fuente: esehospitalguaviare.gov.co/planes-decreto-612 · ver api/migraciones/089.
+   */
+  private documentosPteeDic2026(): void {
+    const clave = this.prefijo + 'documentos-ptee-dic-2026';
+    if (this.almacen.getItem(clave) === '1') return;
+    const base = 'https://esehospitalguaviare.gov.co/resourses/archivos/';
+    const archivos = [
+      { url: base + 'pdf/PROGRAMA DE TRANSPARENCIA Y ETICA EMPRESARIAL PTEE V1.pdf', nombre: 'Programa de Transparencia y Ética Empresarial (PTEE) V1.pdf', mime: 'application/pdf' },
+      { url: base + 'excel/COMPONENTES PROGRAMATICOS PROGRAMA DE TRANSAPARENCIA Y ETICA EMPRESARIAL - PTEE.xlsx', nombre: 'Componentes programáticos del PTEE.xlsx', mime: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' },
+    ];
+    const titulo = 'Programa de Transparencia y Ética Empresarial (PTEE)';
+    const resumen = 'Programa de Transparencia y Ética Empresarial (PTEE) de la E.S.E. Hospital San José del Guaviare, con sus componentes programáticos.';
+    const fuente = 'esehospitalguaviare.gov.co/planes-decreto-612';
+    const paginas = this.leer<CmsPagina>('paginas');
+    const pag = paginas.find((p) => p.slug === 'etica-y-transparencia');
+    if (!pag) { this.almacen.setItem(clave, '1'); return; }
+    const media = this.leer<CmsMultimedia>('multimedia');
+    const entradas = this.leer<CmsEntrada>('entradas');
+    const t = new Date('2026-01-01T12:00:00.000Z').toISOString();
+    const ids: number[] = [];
+    let cambioM = false;
+    for (const a of archivos) {
+      const url = encodeURI(a.url);
+      let m = media.find((x) => x.url === url);
+      if (!m) {
+        m = { id: this.nuevoId(media), nombre: a.nombre, url, tipo: 'documento', mime: a.mime, titulo, migradoDe: fuente, creadoEn: t } as CmsMultimedia;
+        media.push(m); cambioM = true;
+      }
+      ids.push(m.id);
+    }
+    const slug = 'programa-de-transparencia-y-etica-empresarial-ptee';
+    let cambioE = false;
+    if (!entradas.some((e) => e.slug === slug)) {
+      entradas.push({
+        id: this.nuevoId(entradas), paginaId: pag.id, titulo, slug, resumen, contenido: '', tipo: 'documento',
+        estado: 'publicada', destacada: false, categoria: 'Políticas', icono: null, autor: 'E.S.E. Hospital San José del Guaviare',
+        fechaPublicacion: t, imagenDestacadaId: null, multimediaIds: ids, orden: 0, migradoDe: fuente, creadoEn: t, actualizadoEn: t,
+      } as CmsEntrada);
+      cambioE = true;
     }
     if (cambioM) this.escribir('multimedia', media);
     if (cambioE) this.escribir('entradas', entradas);
