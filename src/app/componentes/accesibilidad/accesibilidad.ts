@@ -17,6 +17,7 @@ export class Accesibilidad {
   readonly senas = inject(LenguaSenasService);
 
   menuOpen: boolean = true;
+  barraExpandida: boolean = false;
   fontSize: number = 16; // tamaño base
   private contrast_key = 'high-contrast';
   items: AccesibilidadItem[] = [];
@@ -32,6 +33,11 @@ export class Accesibilidad {
   // Abrir/cerrar menú
   toggleMenu(): void {
     this.menuOpen = !this.menuOpen;
+  }
+
+  // Abre/cierra la barra de accesibilidad (para táctil; el mouse y el teclado la abren solos)
+  toggleBarra(): void {
+    this.barraExpandida = !this.barraExpandida;
   }
 
   // Alterna contraste alto

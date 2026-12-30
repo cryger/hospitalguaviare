@@ -4,7 +4,14 @@
     ☰
   </button>
 
-  <div class="barra-accesibilidad-govco">
+  <div class="barra-accesibilidad-govco" [class.expandida]="barraExpandida">
+      <button class="aa-handle" type="button"
+              (click)="toggleBarra()"
+              [attr.aria-expanded]="barraExpandida"
+              aria-label="Menú de accesibilidad"
+              title="Accesibilidad">
+        <span aria-hidden="true">♿</span>
+      </button>
       <button id="botoncontraste" class="icon-contraste" (click)="cambiarContexto()">
         <span id="titlecontraste">Contraste</span>
       </button>
