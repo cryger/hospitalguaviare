@@ -1,12 +1,10 @@
 <div class="accessibility-wrapper" [class.open]="menuOpen">
-  <div class="barra-accesibilidad-govco" [class.expandida]="barraExpandida">
-      <button class="aa-handle" type="button"
-              (click)="toggleBarra()"
-              [attr.aria-expanded]="barraExpandida"
-              aria-label="Menú de accesibilidad"
-              title="Accesibilidad">
-        <span aria-hidden="true">♿</span>
-      </button>
+  <!-- Botón para abrir/cerrar -->
+  <button class="toggle-btn" (click)="toggleMenu()">
+    ☰
+  </button>
+
+  <div class="barra-accesibilidad-govco">
       <button id="botoncontraste" class="icon-contraste" (click)="cambiarContexto()">
         <span id="titlecontraste">Contraste</span>
       </button>
